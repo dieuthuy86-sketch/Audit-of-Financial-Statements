@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sổ tay Kiểm toán tài chính — ACC 30013</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #dbe3ee;
+      --text: #102033;
+      --text-muted: #4b5e77;
+      --primary: #0f4c81;
+      --primary-hover: #0a3760;
+      --primary-soft: #e6f0fa;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 16px rgba(16, 32, 51, 0.06);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: linear-gradient(135deg, #0b3963 0%, #0f4c81 65%, #13619c 100%);
+      color: #ffffff;
+      padding: 1.25rem 1rem 0.75rem;
+      box-shadow: 0 2px 12px rgba(11, 57, 99, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .brand-title h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-title p {
+      margin: 0.15rem 0 0;
+      font-size: 0.85rem;
+      color: #cfe4f9;
+    }
+
+    .storage-badge {
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      color: #f0f7ff;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-export-html {
+      appearance: none;
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #ffffff;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-export-html:hover {
+      background: #e6f0fa;
+    }
+
+    nav.main-nav {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      scrollbar-width: thin;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6f1fc;
+      padding: 0.55rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .nav-btn:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
+    }
+
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 1.25rem auto 3rem;
+      padding: 0 1rem;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.15rem;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 0.75rem;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfd7f2;
+    }
+
+    .btn-secondary:hover {
+      background: #d5e6f8;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-alt);
+      border-color: #b7c6da;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    .btn-success:hover {
+      background: #116630;
+    }
+
+    .btn-sm {
+      padding: 0.4rem 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    /* Dashboard Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Chapter Roadmap */
+    .chapter-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .chapter-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .chapter-item.completed {
+      border-left: 5px solid var(--success);
+    }
+
+    .chapter-meta {
+      flex: 1 1 320px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-right: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .badge-week {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-clo {
+      background: var(--accent-soft);
+      color: #0f766e;
+    }
+
+    .badge-done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    /* Lesson Screen */
+    .chapter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .chap-tab {
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .chap-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .chap-tab.is-done::after {
+      content: " ✓";
+      color: #16a34a;
+      font-weight: 800;
+    }
+
+    .chap-tab.active.is-done::after {
+      color: #86efac;
+    }
+
+    .lesson-block {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.95rem;
+      background: var(--surface-alt);
+    }
+
+    .lesson-block h4 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      color: var(--primary);
+    }
+
+    .example-box {
+      background: #ffffff;
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 0.95rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.6rem;
+      font-size: 0.94rem;
+    }
+
+    .chain-box {
+      background: #f0f7ff;
+      border: 1px solid #c5ddf8;
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      margin: 0.95rem 0;
+    }
+
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+    }
+
+    .chain-step {
+      background: #ffffff;
+      border: 1px solid #d4e4f7;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .chain-step strong {
+      display: block;
+      color: var(--primary);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.65rem;
+    }
+
+    .compare-col {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 0.85rem 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 0.7rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #eef4fb;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Flashcards */
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .flashcard-stage {
+      perspective: 1000px;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 2px solid #c7d9ee;
+      border-radius: 16px;
+      min-height: 240px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 76, 129, 0.08);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .flashcard.flipped {
+      background: #f3faf9;
+      border-color: var(--accent);
+    }
+
+    .fc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .fc-body {
+      margin: 1.25rem 0;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .flashcard.flipped .fc-body {
+      font-weight: 400;
+      font-size: 1rem;
+    }
+
+    .fc-hint {
+      font-size: 0.84rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .fc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+    }
+
+    /* Quiz */
+    .quiz-setup {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 220px;
+    }
+
+    .form-group label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid #bdcadb;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.55rem;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f5f9ff;
+    }
+
+    .quiz-option.selected-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #0f5132;
+      font-weight: 600;
+    }
+
+    .quiz-option.selected-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #842029;
+      font-weight: 600;
+    }
+
+    .quiz-option.reveal-correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .quiz-feedback {
+      margin-top: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.94rem;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .quiz-feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+    }
+
+    /* Essay / Case Study */
+    .draft-area {
+      width: 100%;
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+      margin-top: 0.4rem;
+    }
+
+    .toggle-panel {
+      margin-top: 0.85rem;
+      padding: 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: none;
+    }
+
+    .toggle-panel.open {
+      display: block;
+    }
+
+    .rubric-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .rubric-item:last-child {
+      border-bottom: none;
+    }
+
+    .rubric-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.2rem;
+      accent-color: var(--primary);
+    }
+
+    /* Notice Banner */
+    .info-banner {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Student Profile & Gemini Personal Styles */
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: #ffffff;
+    }
+
+    .user-chip button {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .user-chip button:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-gemini {
+      appearance: none;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%);
+      color: #ffffff;
+      border: none;
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gemini:hover {
+      filter: brightness(1.08);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 32, 51, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      color: var(--text);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 1.35rem;
+      box-shadow: 0 20px 50px rgba(16, 32, 51, 0.25);
+    }
+
+    .tf-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      margin-bottom: 1rem;
+      background: var(--surface-alt);
+    }
+
+    .tf-card.is-correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .tf-card.is-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    .tf-choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin: 0.65rem 0;
+    }
+
+    .tf-choice-btn {
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tf-choice-btn.active-true {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: #14532d;
+    }
+
+    .tf-choice-btn.active-false {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .tf-reason-input {
+      width: 100%;
+      min-height: 68px;
+      resize: vertical;
+      margin-top: 0.35rem;
+      font-size: 0.92rem;
+    }
+
+    .saved-profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .toast-notice {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #102033;
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      z-index: 120;
+      display: none;
+    }
+
+    .toast-notice.show {
+      display: block;
+    }
+
+    /* Login AI Mode Selector */
+    .ai-mode-group {
+      margin: 0.85rem 0 0.9rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .ai-mode-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.55rem;
+    }
+
+    .ai-mode-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.65rem 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      margin-bottom: 0.5rem;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ai-mode-card:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .ai-mode-card.selected {
+      border-color: var(--primary);
+      background: #f0f7ff;
+    }
+
+    .ai-mode-card input[type="radio"] {
+      margin-top: 0.25rem;
+      accent-color: var(--primary);
+    }
+
+    .ai-mode-card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      display: block;
+    }
+
+    .ai-mode-card-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: block;
+      margin-top: 0.15rem;
+    }
+
+    .login-api-box {
+      margin-top: 0.6rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px dashed #93c5fd;
+      background: #ffffff;
+      display: none;
+    }
+
+    .login-api-box.open {
+      display: block;
+    }
+
+    .api-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      margin-top: 0.35rem;
+    }
+
+    .api-input-row input {
+      flex: 1 1 200px;
+      padding: 0.5rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #bdcadb;
+      font-size: 0.9rem;
+    }
+
+    .profile-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .mode-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    .mode-pill-free {
+      background: var(--accent-soft);
+      color: #0f766e;
+    }
+
+    .mode-pill-api {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    @media (max-width: 640px) {
+      .brand-title h1 {
+        font-size: 1.15rem;
+      }
+      .card {
+        padding: 1rem;
+      }
+      .flashcard {
+        min-height: 210px;
+        padding: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-row">
+        <div class="brand-title">
+          <h1>Sổ tay Kiểm toán tài chính</h1>
+          <p>Học phần ACC 30013 (3 tín chỉ) • Ngành Kế toán • Trường Đại học Vinh</p>
+        </div>
+        <div class="header-actions">
+          <div id="storageStatus" class="storage-badge" role="status" aria-live="polite">
+            Đang kiểm tra bộ nhớ lưu tiến độ...
+          </div>
+          <div id="userChip" class="user-chip">
+            <span id="userChipLabel">Chưa đăng nhập</span>
+            <button type="button" id="btnSwitchUser">Đổi tài khoản</button>
+            <button type="button" id="btnLogout" style="display:none; background: rgba(239,68,68,0.35);">Đăng xuất</button>
+          </div>
+          <button type="button" id="btnOpenGeminiModal" class="btn-gemini" title="Kết nối Gemini cá nhân của sinh viên (không dùng token của giảng viên)">
+            ✨ Trợ lý Gemini cá nhân
+          </button>
+          <button type="button" id="btnExportHtml" class="btn-export-html" title="Tải toàn bộ ứng dụng dưới dạng một tệp HTML tự chứa">
+            ⬇ Xuất tệp HTML
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-btn active" data-view="overview">Tổng quan</button>
+        <button type="button" class="nav-btn" data-view="lessons">Bài học</button>
+        <button type="button" class="nav-btn" data-view="flashcards">Thẻ nhớ</button>
+        <button type="button" class="nav-btn" data-view="quiz">Trắc nghiệm</button>
+        <button type="button" class="nav-btn" data-view="truefalse">Đúng / Sai</button>
+        <button type="button" class="nav-btn" data-view="essay">Tự luận</button>
+        <button type="button" class="nav-btn" data-view="plan">Kế hoạch học</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. TỔNG QUAN -->
+    <section id="view-overview" class="view-section active" aria-labelledby="heading-overview">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-overview">Lộ trình học tập Kiểm toán tài chính</h2>
+            <p class="muted">Từ nền tảng Nguyên lý kế toán đến tư duy thu thập bằng chứng, đánh giá sai sót và lập bút toán điều chỉnh trên báo cáo tài chính.</p>
+          </div>
+          <button type="button" id="btnContinueStudy" class="btn btn-primary">Học tiếp chương chưa xong →</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Chương đã hoàn thành</div>
+            <div class="stat-value" id="statCompleted">0 / 5</div>
+            <div class="progress-bar-wrap" aria-hidden="true">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Điểm trắc nghiệm tốt nhất</div>
+            <div class="stat-value" id="statBestQuiz">Chưa thi</div>
+            <div class="stat-sub" id="statBestQuizScope">Luyện theo chương, giữa kỳ (Ch.1–2) hoặc tổng hợp</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Đúng / Sai đã hoàn thành</div>
+            <div class="stat-value" id="statTrueFalse">0 / 20</div>
+            <div class="stat-sub" id="statTrueFalseSub">Mỗi chương 4 nhận định có giải thích</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tự luận đã lưu nháp</div>
+            <div class="stat-value" id="statDrafts">0 / 5 bài</div>
+            <div class="stat-sub">Nháp lưu riêng từng chương, tránh ghi đè</div>
+          </div>
+        </div>
+
+        <div class="info-banner">
+          <strong>Lưu ý học liệu:</strong> Khung chương trình, phân bổ 15 tuần, tỷ trọng đánh giá (30% quá trình – 20% giữa kỳ – 50% cuối kỳ) và chuẩn đầu ra G1.1–G3.2 bám sát đề cương học phần <strong>Kiểm toán tài chính (ACC 30013)</strong>. Toàn bộ câu hỏi trắc nghiệm, thẻ nhớ và tình huống có số liệu trong ứng dụng được biên soạn phục vụ mục đích tự luyện tập.
+        </div>
+
+        <div class="lesson-block" style="margin-bottom: 0;">
+          <h4>Chuẩn đầu ra học phần được rèn luyện (CLO: G1.1 – G3.2)</h4>
+          <div class="compare-grid">
+            <div class="compare-col">
+              <strong>Nhóm kiến thức (G1)</strong>
+              <ul style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+                <li><strong>G1.1:</strong> Xác định mục tiêu và căn cứ kiểm toán từng khoản mục.</li>
+                <li><strong>G1.2:</strong> Giải thích cơ chế kiểm soát nội bộ trọng yếu.</li>
+                <li><strong>G1.3:</strong> Làm rõ cơ sở đưa ra các dạng ý kiến kiểm toán.</li>
+              </ul>
+            </div>
+            <div class="compare-col">
+              <strong>Nhóm kỹ năng chuyên môn (G2)</strong>
+              <ul style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+                <li><strong>G2.1:</strong> Nhận diện sai sót kế toán và cơ sở dẫn liệu vi phạm.</li>
+                <li><strong>G2.2:</strong> Thiết kế thủ tục kiểm toán thu thập bằng chứng.</li>
+                <li><strong>G2.3:</strong> Đề xuất bút toán điều chỉnh và đánh giá ảnh hưởng BCTC.</li>
+              </ul>
+            </div>
+            <div class="compare-col">
+              <strong>Nhóm năng lực tự chủ &amp; đạo đức (G3)</strong>
+              <ul style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+                <li><strong>G3.1:</strong> Phối hợp làm việc nhóm, lập và soát xét giấy làm việc.</li>
+                <li><strong>G3.2:</strong> Tuân thủ đạo đức nghề nghiệp, giữ vững tính chính trực.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-list" id="overviewRoadmap"></div>
+    </section>
+
+    <!-- 2. BÀI HỌC -->
+    <section id="view-lessons" class="view-section" aria-labelledby="heading-lessons">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-lessons">Nội dung bài học theo chương</h2>
+            <p class="muted">Chọn từng chương để xem giải thích, ví dụ thực tế và chuỗi suy luận kiểm toán.</p>
+          </div>
+        </div>
+        <div class="chapter-tabs" id="lessonChapterTabs" role="tablist" aria-label="Danh sách chương bài học"></div>
+        <div id="lessonContentContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. THẺ NHỚ -->
+    <section id="view-flashcards" class="view-section" aria-labelledby="heading-flashcards">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-flashcards">Thẻ nhớ thuật ngữ &amp; kỹ thuật kiểm toán</h2>
+            <p class="muted">Nhấp vào thẻ hoặc nhấn phím <strong>Space / Enter</strong> để lật thẻ. Dùng phím mũi tên <strong>← / →</strong> để chuyển thẻ.</p>
+          </div>
+        </div>
+
+        <div class="flashcard-controls">
+          <div class="form-group">
+            <label for="fcChapterFilter">Lọc theo phạm vi chương:</label>
+            <select id="fcChapterFilter">
+              <option value="all">Tất cả 5 chương (20 thẻ)</option>
+              <option value="1">Chương 1: Tổng quan về KTTC</option>
+              <option value="2">Chương 2: Doanh thu, Phải thu &amp; Tiền</option>
+              <option value="3">Chương 3: Hàng tồn kho &amp; Phải trả người bán</option>
+              <option value="4">Chương 4: Phải trả NLĐ &amp; Phải trả khác</option>
+              <option value="5">Chương 5: Chi phí bán hàng &amp; Quản lý DN</option>
+            </select>
+          </div>
+          <div class="badge badge-week" id="fcCounter" aria-live="polite">Thẻ 1 / 20</div>
+        </div>
+
+        <div class="flashcard-stage">
+          <div id="flashcardBox" class="flashcard" tabindex="0" role="button" aria-pressed="false" aria-label="Thẻ nhớ hai mặt, nhấn để lật">
+            <div class="fc-top">
+              <span id="fcMeta">Chương 1 • Mặt trước (Câu hỏi / Khái niệm)</span>
+              <span id="fcSideBadge" class="badge badge-clo">Mặt trước</span>
+            </div>
+            <div class="fc-body" id="fcText"></div>
+            <div class="fc-hint" id="fcHintText">Nhấp chuột hoặc nhấn Enter/Space để xem mặt sau →</div>
+          </div>
+        </div>
+
+        <div class="fc-nav">
+          <button type="button" id="btnFcPrev" class="btn btn-outline">← Thẻ trước</button>
+          <button type="button" id="btnFcFlip" class="btn btn-secondary">Lật thẻ</button>
+          <button type="button" id="btnFcShuffle" class="btn btn-outline">Xáo thẻ</button>
+          <button type="button" id="btnFcNext" class="btn btn-outline">Thẻ sau →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRẮC NGHIỆM -->
+    <section id="view-quiz" class="view-section" aria-labelledby="heading-quiz">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-quiz">Luyện trắc nghiệm (Xáo câu &amp; đáp án)</h2>
+            <p class="muted">Bộ câu hỏi tự luyện do ứng dụng biên soạn. Chọn đáp án để nhận giải thích ngay lập tức.</p>
+          </div>
+        </div>
+
+        <div class="quiz-setup">
+          <div class="form-group">
+            <label for="quizScopeSelect">Chọn phạm vi luyện tập:</label>
+            <select id="quizScopeSelect">
+              <option value="midterm">Luyện giữa kỳ: Chương 1 – Chương 2 (10 câu)</option>
+              <option value="all">Tổng hợp toàn học phần: Chương 1 – 5 (25 câu)</option>
+              <option value="1">Chương 1: Tổng quan về KTTC (5 câu)</option>
+              <option value="2">Chương 2: Doanh thu, Phải thu &amp; Tiền (5 câu)</option>
+              <option value="3">Chương 3: Hàng tồn kho &amp; Phải trả người bán (5 câu)</option>
+              <option value="4">Chương 4: Phải trả NLĐ &amp; Phải trả khác (5 câu)</option>
+              <option value="5">Chương 5: Chi phí bán hàng &amp; Quản lý DN (5 câu)</option>
+            </select>
+          </div>
+          <button type="button" id="btnStartQuiz" class="btn btn-primary">Bắt đầu / Làm lại đề mới</button>
+        </div>
+
+        <p class="muted" style="font-size: 0.86rem;">* Lưu ý: Phạm vi "Luyện giữa kỳ: Chương 1 – Chương 2" là cấu trúc ôn luyện của ứng dụng theo tiến độ tuần 1–5, không phải thông báo đề thi chính thức.</p>
+
+        <div id="quizWorkspace" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 4B. ĐÚNG / SAI (CÓ GIẢI THÍCH) -->
+    <section id="view-truefalse" class="view-section" aria-labelledby="heading-truefalse">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-truefalse">Câu hỏi Đúng / Sai (có giải thích)</h2>
+            <p class="muted">Chọn <strong>Đúng</strong> hoặc <strong>Sai</strong>, nhập ngắn gọn lý do của bạn (tự động lưu riêng theo MSSV), sau đó kiểm tra đáp án và lời giải thích chi tiết.</p>
+          </div>
+          <button type="button" id="btnTfGeminiQuick" class="btn btn-secondary btn-sm">✨ Hỏi Gemini cá nhân về Đúng/Sai</button>
+        </div>
+
+        <div class="quiz-setup" style="justify-content: space-between; align-items: flex-end;">
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end;">
+            <div class="form-group">
+              <label for="tfChapterFilter">Lọc theo phạm vi chương:</label>
+              <select id="tfChapterFilter">
+                <option value="all">Tất cả 5 chương (20 nhận định)</option>
+                <option value="1">Chương 1: Tổng quan về KTTC (4 câu)</option>
+                <option value="2">Chương 2: Doanh thu, Phải thu &amp; Tiền (4 câu)</option>
+                <option value="3">Chương 3: Hàng tồn kho &amp; Phải trả người bán (4 câu)</option>
+                <option value="4">Chương 4: Phải trả NLĐ &amp; Phải trả khác (4 câu)</option>
+                <option value="5">Chương 5: Chi phí bán hàng &amp; Quản lý DN (4 câu)</option>
+              </select>
+            </div>
+            <button type="button" id="btnTfResetScope" class="btn btn-outline">Làm lại phạm vi này</button>
+          </div>
+          <div class="badge badge-week" id="tfStatsBadge" aria-live="polite">Đã làm: 0/20 • Đúng: 0</div>
+        </div>
+
+        <div id="tfListContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. TỰ LUẬN -->
+    <section id="view-essay" class="view-section" aria-labelledby="heading-essay">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 id="heading-essay">Luyện tình huống tự luận cuối kỳ</h2>
+            <p class="muted">Thực hành phân tích từ dữ kiện kiểm toán đến xác định sai sót, bút toán điều chỉnh và ảnh hưởng báo cáo tài chính.</p>
+          </div>
+        </div>
+
+        <div class="chapter-tabs" id="essayChapterTabs" role="tablist" aria-label="Chọn bài tập tự luận theo chương"></div>
+        <div id="essayContentContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. KẾ HOẠCH HỌC -->
+    <section id="view-plan" class="view-section" aria-labelledby="heading-plan">
+      <div class="card">
+        <h2 id="heading-plan">Kế hoạch học tập 15 tuần &amp; Đánh giá học phần</h2>
+        <p class="muted">Thông tin tổ chức giảng dạy học phần Kiểm toán tài chính (ACC 30013 — 3 tín chỉ, Trường Đại học Vinh).</p>
+
+        <h3>1. Cơ cấu điểm đánh giá học phần</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Thành phần đánh giá</th>
+                <th>Tỷ trọng</th>
+                <th>Hình thức &amp; Thời điểm</th>
+                <th>Chuẩn đầu ra liên quan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Điểm quá trình — Ý thức học tập</strong></td>
+                <td><strong>10%</strong></td>
+                <td>Chuyên cần, phát biểu, chuẩn bị bài theo tuần</td>
+                <td>G1.1, G1.2, G3.2</td>
+              </tr>
+              <tr>
+                <td><strong>Điểm quá trình — Bài tập nhóm</strong></td>
+                <td><strong>20%</strong></td>
+                <td>Thực hành tình huống nhóm, nộp sản phẩm vào <strong>tuần 12</strong></td>
+                <td>G2.1, G2.2, G2.3, G3.1, G3.2</td>
+              </tr>
+              <tr>
+                <td><strong>Điểm thi giữa kỳ</strong></td>
+                <td><strong>20%</strong></td>
+                <td>Trắc nghiệm khách quan (luyện tập trọng tâm Chương 1–2)</td>
+                <td>G1.1, G1.2, G1.3, G2.1</td>
+              </tr>
+              <tr>
+                <td><strong>Điểm thi kết thúc học phần</strong></td>
+                <td><strong>50%</strong></td>
+                <td>Tự luận tổng hợp (lý thuyết &amp; xử lý tình huống số liệu)</td>
+                <td>G1.3, G2.1, G2.2, G2.3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Lịch trình giảng dạy &amp; ôn tập 15 tuần</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tuần</th>
+                <th>Nội dung chính</th>
+                <th>Hoạt động tự học &amp; Luyện tập</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tuần 1 – 2</strong></td>
+                <td><strong>Chương 1:</strong> Tổng quan về kiểm toán tài chính (khái niệm, hợp đồng, kế hoạch, hồ sơ, báo cáo và 4 dạng ý kiến kiểm toán).</td>
+                <td>Phân biệt sai sót đã xác định với thiếu bằng chứng; nắm ngưỡng trọng yếu và tính lan tỏa (G1.1, G1.3).</td>
+              </tr>
+              <tr>
+                <td><strong>Tuần 3 – 5</strong></td>
+                <td><strong>Chương 2:</strong> Kiểm toán doanh thu, phải thu khách hàng và tiền.</td>
+                <td>Thực hành kiểm tra đúng kỳ (cut-off), gửi thư xác nhận phải thu, đối chiếu sổ phụ ngân hàng; ôn trắc nghiệm Ch.1–2.</td>
+              </tr>
+              <tr>
+                <td><strong>Tuần 6 – 8</strong></td>
+                <td><strong>Chương 3:</strong> Kiểm toán hàng tồn kho và phải trả người bán (gồm 3.3.1–3.3.3).</td>
+                <td>Luyện kiểm kê 2 chiều, tính giá trị thuần có thể thực hiện được (NRV), tìm nợ phải trả chưa ghi nhận cuối kỳ.</td>
+              </tr>
+              <tr>
+                <td><strong>Tuần 9 – 11</strong></td>
+                <td><strong>Chương 4:</strong> Kiểm toán phải trả người lao động và phải trả khác.</td>
+                <td>Đối chiếu hồ sơ nhân sự – chấm công – bảng lương; kiểm tra trích trước lương tháng 12 và phân loại phải trả khác.</td>
+              </tr>
+              <tr>
+                <td><strong>Tuần 12 – 13</strong></td>
+                <td><strong>Chương 5:</strong> Kiểm toán chi phí bán hàng và chi phí quản lý doanh nghiệp. <strong>Nộp bài tập nhóm (Tuần 12)</strong>.</td>
+                <td>Kiểm tra phân bổ chi phí trả trước, tách biệt chi phí thời kỳ với chi phí vốn hóa sai.</td>
+              </tr>
+              <tr>
+                <td><strong>Tuần 14 – 15</strong></td>
+                <td><strong>Luyện tình huống tổng hợp, tổng kết học phần và ôn thi cuối kỳ.</strong></td>
+                <td>Giải trọn bộ 5 bài tự luận có số liệu, tự chấm theo thang 10 điểm và rà soát bút toán điều chỉnh.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>3. Hướng dẫn thực hiện Bài tập nhóm (Nộp tuần 12 — G3.1 &amp; G3.2)</h3>
+        <p class="muted">Mẫu tổ chức hồ sơ kiểm toán nhóm giả định cho chu trình bán hàng – thu tiền hoặc hàng tồn kho – mua hàng:</p>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <strong>A. Phân công vai trò (G3.1)</strong>
+            <ul>
+              <li><strong>Trưởng nhóm (Senior):</strong> Lập kế hoạch chọn mẫu, phân công phần hành, soát xét giấy làm việc của thành viên.</li>
+              <li><strong>Thành viên 1 (Kiểm soát nội bộ):</strong> Mô tả quy trình, vẽ lưu đồ và thực hiện thử nghiệm kiểm soát (chữ ký phê duyệt, đánh số chứng từ).</li>
+              <li><strong>Thành viên 2 (Thử nghiệm cơ bản):</strong> Đối chiếu sổ cái – chứng từ gốc, kiểm tra khóa sổ (cut-off) cuối năm.</li>
+              <li><strong>Thành viên 3 (Tổng hợp &amp; Bút toán):</strong> Lập bảng tổng hợp sai sót chưa điều chỉnh, đề xuất bút toán và dự thảo đoạn ý kiến kiểm toán.</li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <strong>B. Bằng chứng, Giấy làm việc &amp; Soát xét</strong>
+            <ul>
+              <li><strong>Bằng chứng cần thu thập:</strong> Hợp đồng, phiếu xuất/nhập kho, vận đơn, hóa đơn GTGT, sao kê ngân hàng, biên bản kiểm kê, thư xác nhận.</li>
+              <li><strong>Giấy làm việc (Working Papers):</strong> Ghi rõ mục tiêu kiểm toán, nguồn số liệu, ký hiệu kiểm toán (tickmarks), kết quả kiểm tra và kết luận từng phần hành.</li>
+              <li><strong>Quy trình soát xét:</strong> Kiểm tra chéo phép tính, tính nhất quán giữa số liệu trên giấy làm việc với bút toán điều chỉnh đề xuất trước khi nộp tuần 12.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lesson-block" style="margin-top: 0.9rem;">
+          <h4>C. Xử lý tình huống đạo đức nghề nghiệp: Áp lực che giấu phát hiện kiểm toán (G3.2)</h4>
+          <p><strong>Tình huống:</strong> Trong quá trình thực hiện bài tập hoặc đi thực tế, kế toán trưởng đơn vị đề nghị nhóm kiểm toán bỏ qua một sai sót trọng yếu (ví dụ: ghi nhận sớm doanh thu cuối năm để đạt chỉ tiêu thưởng) với lý do "năm sau sẽ bù lại".</p>
+          <p><strong>Cách xử lý đúng chuẩn mực đạo đức nghề nghiệp:</strong></p>
+          <ul>
+            <li><strong>Giữ vững tính chính trực và khách quan:</strong> Không thỏa hiệp hay loại bỏ bằng chứng kiểm toán đã thu thập khỏi hồ sơ.</li>
+            <li><strong>Ghi nhận đầy đủ vào giấy làm việc:</strong> Trình bày rõ bản chất sai sót, số tiền ảnh hưởng và đề xuất bút toán điều chỉnh gửi Ban giám đốc đơn vị.</li>
+            <li><strong>Báo cáo cấp trên và đánh giá ảnh hưởng báo cáo kiểm toán:</strong> Báo cáo trưởng nhóm / chủ nhiệm kiểm toán (hoặc giảng viên hướng dẫn trong phạm vi học phần). Nếu đơn vị kiên quyết không điều chỉnh sai sót trọng yếu, kiểm toán viên phải phát hành <strong>ý kiến ngoại trừ</strong> (hoặc ý kiến trái ngược nếu lan tỏa), tuyệt đối không phát hành ý kiến chấp nhận toàn phần.</li>
+          </ul>
+        </div>
+
+        <h3>4. Tài liệu học tập &amp; Nguồn tham khảo</h3>
+        <ul>
+          <li><strong>Giáo trình &amp; Đề cương chính:</strong> Đề cương chi tiết học phần <em>Kiểm toán tài chính (ACC 30013)</em>, Khoa Kinh tế / Ngành Kế toán, Trường Đại học Vinh; Giáo trình Kiểm toán tài chính dùng cho sinh viên khối ngành Kế toán – Kiểm toán.</li>
+          <li><strong>Hệ thống Chuẩn mực Kiểm toán Việt Nam (VSA)</strong> do Bộ Tài chính ban hành (tham khảo phạm vi nội dung: VSA 200 về mục tiêu tổng thể, VSA 210 về hợp đồng kiểm toán, VSA 230 về tài liệu hồ sơ kiểm toán, VSA 300 về lập kế hoạch, VSA 315 &amp; 330 về đánh giá rủi ro và thủ tục kiểm toán, VSA 500 &amp; 505 về bằng chứng và xác nhận từ bên ngoài, VSA 700 &amp; 705 về báo cáo và các dạng ý kiến kiểm toán không phải chấp nhận toàn phần).</li>
+          <li><strong>Hệ thống Chuẩn mực Kế toán Việt Nam (VAS)</strong> và Chế độ kế toán doanh nghiệp hiện hành (làm căn cứ đánh giá tính tuân thủ của các khoản mục doanh thu, hàng tồn kho, nợ phải trả và chi phí).</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Hộp thoại Đăng nhập Sinh viên (Local Profile) -->
+  <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <h2 id="loginModalTitle" style="margin-bottom: 0.35rem;">Đăng nhập Sinh viên</h2>
+      <p class="muted">Tiến độ học, điểm trắc nghiệm, bài Đúng/Sai và nháp Tự luận sẽ được lưu tách biệt theo <strong>Mã sinh viên (MSSV)</strong> trên thiết bị này. Không cần máy chủ hay tài khoản trả phí.</p>
+      <div class="form-group" style="margin-bottom: 0.7rem;">
+        <label for="loginName">Họ và tên sinh viên</label>
+        <input id="loginName" type="text" placeholder="Ví dụ: Nguyễn Văn An" style="padding:0.6rem 0.75rem; border-radius:10px; border:1px solid #bdcadb; font-size:0.95rem;" />
+      </div>
+      <div class="form-group" style="margin-bottom: 0.7rem;">
+        <label for="loginMssv">Mã sinh viên (MSSV) *</label>
+        <input id="loginMssv" type="text" placeholder="Ví dụ: 215734030110001" style="padding:0.6rem 0.75rem; border-radius:10px; border:1px solid #bdcadb; font-size:0.95rem;" />
+      </div>
+      <div class="form-group" style="margin-bottom: 0.9rem;">
+        <label for="loginClass">Lớp học phần / Niên khóa</label>
+        <input id="loginClass" type="text" placeholder="Ví dụ: K62 Kế toán - ACC 30013" style="padding:0.6rem 0.75rem; border-radius:10px; border:1px solid #bdcadb; font-size:0.95rem;" />
+      </div>
+
+      <div class="ai-mode-group" role="radiogroup" aria-labelledby="loginAiModeLabel">
+        <div class="ai-mode-title" id="loginAiModeLabel">Chế độ sử dụng Trợ lý AI Gemini</div>
+        <label class="ai-mode-card selected" id="aiModeCardFree">
+          <input type="radio" name="loginAiMode" value="free" checked />
+          <span>
+            <span class="ai-mode-card-title">Không dùng API — Mở Gemini cá nhân (miễn phí)</span>
+            <span class="ai-mode-card-desc">Mặc định khuyên dùng. Bạn dùng nút "Sao chép prompt &amp; Mở gemini.google.com", không cần nhập API Key và không tốn token của giảng viên.</span>
+          </span>
+        </label>
+        <label class="ai-mode-card" id="aiModeCardApi">
+          <input type="radio" name="loginAiMode" value="api" />
+          <span>
+            <span class="ai-mode-card-title">Dùng Gemini API Key cá nhân (tùy chọn BYO)</span>
+            <span class="ai-mode-card-desc">Hỏi đáp trực tiếp trong ứng dụng bằng khóa API của riêng bạn. Khóa chỉ lưu cục bộ theo MSSV trên trình duyệt này.</span>
+          </span>
+        </label>
+        <div id="loginApiBox" class="login-api-box">
+          <label for="loginApiKey" style="font-size:0.84rem; font-weight:700; color:var(--text);">Nhập Gemini API Key cá nhân:</label>
+          <div class="api-input-row">
+            <input id="loginApiKey" type="password" autocomplete="off" placeholder="Dán khóa API của bạn (bắt đầu bằng AIza...)..." />
+            <button type="button" id="btnToggleLoginKey" class="btn btn-outline btn-sm">Hiện</button>
+            <button type="button" id="btnClearLoginKey" class="btn btn-outline btn-sm">Xóa</button>
+          </div>
+          <div class="muted" style="font-size:0.79rem; margin-top:0.4rem;">
+            Chưa có khóa? Lấy miễn phí tại
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600;">Google AI Studio (aistudio.google.com/app/apikey)</a>.
+          </div>
+        </div>
+      </div>
+
+      <div id="loginError" class="muted" style="color: var(--danger); margin-bottom: 0.65rem; display:none;"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.55rem; justify-content:flex-end;">
+        <button type="button" id="btnCancelLogin" class="btn btn-outline" style="display:none;">Đóng</button>
+        <button type="button" id="btnSubmitLogin" class="btn btn-primary">Vào học</button>
+      </div>
+      <div id="savedProfilesWrap" style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--border); display:none;">
+        <div class="muted" style="font-size:0.84rem; font-weight:700;">Tài khoản đã lưu trên thiết bị này (chọn nhanh):</div>
+        <div id="savedProfilesList" class="saved-profiles"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại Trợ lý Gemini cá nhân (KHÔNG dùng token của giảng viên) -->
+  <div id="geminiModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="geminiModalTitle">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;">
+        <h2 id="geminiModalTitle" style="margin-bottom: 0.25rem;">Trợ lý Gemini cá nhân (BYO)</h2>
+        <button type="button" id="btnCloseGeminiModal" class="btn btn-outline btn-sm">✕</button>
+      </div>
+      <p class="muted">Ứng dụng <strong>không</strong> nhúng hay sử dụng API key/token của giảng viên. Mỗi sinh viên tự dùng tài khoản Gemini cá nhân của mình qua 1 trong 2 cách dưới đây:</p>
+
+      <div class="lesson-block" style="margin-bottom: 0.85rem;">
+        <h4>Cách 1 (Khuyên dùng — Miễn phí): Sao chép câu hỏi &amp; Mở Gemini cá nhân</h4>
+        <label for="geminiPromptPreview" class="muted" style="font-size:0.84rem; font-weight:700;">Prompt học tập chuẩn sư phạm (gợi ý từng bước, không giải hộ ngay):</label>
+        <textarea id="geminiPromptPreview" class="draft-area" style="min-height:110px;"></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.55rem;">
+          <button type="button" id="btnCopyPromptOnly" class="btn btn-outline btn-sm">Sao chép prompt</button>
+          <button type="button" id="btnCopyAndOpenGemini" class="btn btn-primary btn-sm">Sao chép &amp; Mở gemini.google.com ↗</button>
+        </div>
+      </div>
+
+      <div class="lesson-block" style="margin-bottom: 0;">
+        <h4>Cách 2 (Tùy chọn): Gắn Gemini API Key cá nhân của sinh viên</h4>
+        <p class="muted" style="font-size:0.84rem;">Khóa chỉ lưu cục bộ trên trình duyệt của bạn và chỉ gửi trực tiếp tới Google Generative Language API khi bạn chủ động bấm hỏi.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+          <input id="personalGeminiKey" type="password" placeholder="Dán Gemini API Key cá nhân (tùy chọn)..." style="flex:1 1 220px; padding:0.55rem 0.7rem; border-radius:8px; border:1px solid #bdcadb; font-size:0.9rem;" />
+          <button type="button" id="btnSaveGeminiKey" class="btn btn-secondary btn-sm">Lưu khóa</button>
+          <button type="button" id="btnClearGeminiKey" class="btn btn-outline btn-sm">Xóa khóa</button>
+        </div>
+        <div style="margin-top:0.65rem; display:flex; gap:0.5rem; align-items:center;">
+          <button type="button" id="btnAskGeminiDirect" class="btn btn-primary btn-sm">Gửi câu hỏi bằng API Key cá nhân</button>
+          <span id="geminiKeyStatus" class="muted" style="font-size:0.82rem;"></span>
+        </div>
+        <div id="geminiDirectOutput" class="example-box" style="display:none; white-space:pre-wrap; margin-top:0.65rem;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastNotice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. DỮ LIỆU HỌC PHẦN (5 CHƯƠNG ĐẦY ĐỦ)
+         ===================================================================== */
+      const CHAPTERS = [
+        {
+          id: 1,
+          shortTitle: "Chương 1",
+          title: "Chương 1: Tổng quan về kiểm toán tài chính",
+          weeks: "Tuần 1 – 2",
+          clos: ["G1.1", "G1.2", "G1.3", "G3.2"],
+          summary: "Khái niệm, mục tiêu, hợp đồng, kế hoạch, hồ sơ kiểm toán, trọng yếu – rủi ro và 4 dạng ý kiến kiểm toán.",
+          sections: [
+            {
+              code: "1.1",
+              title: "1.1. Khái niệm, mục tiêu và sự đảm bảo hợp lý",
+              content: "Kiểm toán tài chính là việc kiểm toán viên độc lập thu thập và đánh giá bằng chứng về báo cáo tài chính (BCTC) nhằm đưa ra ý kiến xem BCTC có được lập trung thực và hợp lý trên các khía cạnh trọng yếu, phù hợp với khuôn khổ lập và trình bày BCTC hay không.",
+              bullets: [
+                "<strong>Trách nhiệm lập BCTC:</strong> Thuộc về Ban Giám đốc đơn vị được kiểm toán (bao gồm thiết kế và vận hành kiểm soát nội bộ). Kiểm toán viên chịu trách nhiệm về ý kiến kiểm toán trên BCTC.",
+                "<strong>Sự đảm bảo hợp lý:</strong> Là mức độ đảm bảo cao nhưng không tuyệt đối, do các hạn chế vốn có của kiểm toán (sử dụng phương pháp chọn mẫu, hạn chế của kiểm soát nội bộ, phần lớn bằng chứng mang tính thuyết phục hơn là khẳng định chắc chắn)."
+              ],
+              example: "Ví dụ: Kiểm toán viên không kiểm tra 100% hóa đơn bán hàng trong năm mà chọn mẫu các giao dịch lớn và giao dịch cuối năm để đạt mức đảm bảo hợp lý rằng doanh thu không có sai sót trọng yếu."
+            },
+            {
+              code: "1.2",
+              title: "1.2. Hợp đồng kiểm toán, lập kế hoạch và hồ sơ kiểm toán",
+              content: "Quy trình kiểm toán gồm 3 giai đoạn: Chuẩn bị & lập kế hoạch, Thực hiện kiểm toán, và Kết thúc kiểm toán.",
+              bullets: [
+                "<strong>Hợp đồng kiểm toán:</strong> Thỏa thuận bằng văn bản trước khi bắt đầu cuộc kiểm toán, xác định mục tiêu, phạm vi, trách nhiệm của Ban Giám đốc và kiểm toán viên.",
+                "<strong>Kế hoạch kiểm toán &amp; Mô hình rủi ro:</strong> Xác định mức trọng yếu (tổng thể và thực hiện), đánh giá rủi ro kiểm toán <strong>AR = IR × CR × DR</strong> (Rủi ro kiểm toán = Rủi ro tiềm tàng × Rủi ro kiểm soát × Rủi ro phát hiện) để thiết kế thủ tục kiểm toán phù hợp.",
+                "<strong>Tài liệu, hồ sơ kiểm toán (Giấy làm việc):</strong> Bằng chứng ghi chép toàn bộ thủ tục đã thực hiện, bằng chứng thu thập và kết luận của kiểm toán viên, phục vụ việc soát xét chất lượng."
+              ],
+              example: "Ví dụ: Công ty có lợi nhuận trước thuế 10 tỷ đồng. Kiểm toán viên xác định mức trọng yếu tổng thể khoảng 500 triệu đồng (5% lợi nhuận trước thuế). Khi rủi ro tiềm tàng (IR) và rủi ro kiểm soát (CR) cao, kiểm toán viên phải giảm rủi ro phát hiện (DR) bằng cách mở rộng cỡ mẫu kiểm tra chi tiết."
+            },
+            {
+              code: "1.3",
+              title: "1.3. Báo cáo kiểm toán và bốn dạng ý kiến kiểm toán",
+              content: "Dựa trên kết quả thu thập bằng chứng và mức độ trọng yếu, lan tỏa của sai sót (hoặc giới hạn phạm vi), kiểm toán viên phát hành một trong bốn dạng ý kiến:",
+              bullets: [
+                "<strong>1. Ý kiến chấp nhận toàn phần:</strong> BCTC phản ánh trung thực, hợp lý trên các khía cạnh trọng yếu (không có sai sót trọng yếu chưa điều chỉnh và không bị giới hạn phạm vi trọng yếu).",
+                "<strong>2. Ý kiến ngoại trừ:</strong> Có sai sót trọng yếu nhưng <em>không lan tỏa</em>; HOẶC bị giới hạn phạm vi (thiếu bằng chứng) có thể trọng yếu nhưng <em>không lan tỏa</em>.",
+                "<strong>3. Ý kiến trái ngược:</strong> Đã có đủ bằng chứng cho thấy BCTC có sai sót vừa <em>trọng yếu</em> vừa <em>lan tỏa</em> đến toàn bộ BCTC.",
+                "<strong>4. Từ chối đưa ra ý kiến:</strong> Bị giới hạn phạm vi nghiêm trọng (thiếu bằng chứng) khiến kiểm toán viên không thể thu thập đủ bằng chứng thích hợp và ảnh hưởng có thể vừa <em>trọng yếu</em> vừa <em>lan tỏa</em>."
+              ],
+              example: "Ví dụ: Đơn vị ghi sai giá trị hàng tồn kho 400 triệu đồng (trọng yếu vì vượt mức trọng yếu 300 triệu, nhưng chỉ ảnh hưởng riêng khoản mục Hàng tồn kho và Giá vốn, không lan tỏa toàn BCTC) và từ chối điều chỉnh → Phát hành ý kiến ngoại trừ."
+            }
+          ],
+          comparisonTable: {
+            caption: "Bảng phân biệt cơ sở đưa ra ý kiến kiểm toán không phải chấp nhận toàn phần (G1.3)",
+            headers: ["Bản chất vấn đề phát sinh", "Trọng yếu nhưng KHÔNG lan tỏa", "Trọng yếu VÀ lan tỏa toàn BCTC"],
+            rows: [
+              [
+                "<strong>BCTC có sai sót đã xác định</strong><br>(Đã thu thập đủ bằng chứng, đơn vị từ chối điều chỉnh)",
+                "<strong>Ý kiến ngoại trừ</strong><br><em>(Ví dụ: Sai sót định giá hàng tồn kho 400 triệu đồng, chỉ ảnh hưởng HTK và GVHB)</em>",
+                "<strong>Ý kiến trái ngược</strong><br><em>(Ví dụ: Không hợp nhất công ty con trọng yếu làm sai lệch hầu hết các chỉ tiêu BCTC)</em>"
+              ],
+              [
+                "<strong>Không thể thu thập đầy đủ bằng chứng thích hợp</strong><br>(Giới hạn phạm vi kiểm toán)",
+                "<strong>Ý kiến ngoại trừ</strong><br><em>(Ví dụ: Không thể chứng kiến kiểm kê kho ở một chi nhánh nhỏ chiếm 8% tổng tài sản)</em>",
+                "<strong>Từ chối đưa ra ý kiến</strong><br><em>(Ví dụ: Cháy toàn bộ chứng từ kế toán và dữ liệu máy chủ cả năm, không thể tái lập)</em>"
+              ]
+            ]
+          },
+          reasoningChain: {
+            risk: "Ban Giám đốc có động cơ làm đẹp số liệu BCTC hoặc áp dụng sai chuẩn mực kế toán.",
+            assertion: "Tính trung thực, hợp lý tổng thể của các khoản mục và thuyết minh trên BCTC.",
+            control: "Hệ thống kiểm soát nội bộ của đơn vị, quy trình lập và soát xét BCTC cuối năm.",
+            procedure: "Đánh giá trọng yếu, phân tích sơ bộ, thực hiện thử nghiệm kiểm soát và thử nghiệm cơ bản.",
+            evidence: "Giấy làm việc ghi nhận các sai sót phát hiện và bảng tổng hợp sai sót chưa điều chỉnh.",
+            conclusion: "Đối chiếu tổng sai sót chưa điều chỉnh với mức trọng yếu và tính lan tỏa để chọn 1 trong 4 dạng ý kiến."
+          },
+          testComparison: {
+            toc: "Đánh giá thiết kế và hiệu lực hoạt động của kiểm soát nội bộ tại đơn vị (ví dụ: phỏng vấn, quan sát, kiểm tra chữ ký phê duyệt lập BCTC) nhằm xác định mức rủi ro kiểm soát.",
+            substantive: "Trực tiếp phát hiện sai sót trọng yếu ở cấp độ cơ sở dẫn liệu trên số dư tài khoản và giao dịch (gồm thủ tục phân tích cơ bản và kiểm tra chi tiết số dư, nghiệp vụ)."
+          }
+        },
+        {
+          id: 2,
+          shortTitle: "Chương 2",
+          title: "Chương 2: Kiểm toán doanh thu, phải thu khách hàng và tiền",
+          weeks: "Tuần 3 – 5",
+          clos: ["G1.1", "G1.2", "G2.1", "G2.2", "G2.3"],
+          summary: "Kiểm soát nội bộ chu trình bán hàng – thu tiền, kiểm tra phát sinh & đúng kỳ, thư xác nhận phải thu, kiểm kê quỹ và đối chiếu ngân hàng.",
+          sections: [
+            {
+              code: "2.1",
+              title: "2.1. Mục tiêu, căn cứ và kiểm soát nội bộ chu trình bán hàng – thu tiền",
+              content: "Doanh thu và phải thu khách hàng thường có rủi ro tiềm tàng cao do dễ bị ghi nhận khống hoặc ghi nhận sớm để tăng lợi nhuận. Tiền có rủi ro cao về biển thủ, gian lận.",
+              bullets: [
+                "<strong>Căn cứ kiểm toán:</strong> Sổ cái và sổ chi tiết TK 511, 131, 111, 112; hợp đồng kinh tế, đơn đặt hàng, lệnh bán hàng, phiếu xuất kho, vận đơn/biên bản giao nhận, hóa đơn GTGT, phiếu thu, giấy báo Có, sổ phụ ngân hàng.",
+                "<strong>Kiểm soát nội bộ then chốt:</strong> Phân tách nhiệm vụ giữa các khâu: xét duyệt bán chịu, xuất kho, lập hóa đơn, ghi sổ kế toán và thu tiền/đối chiếu công nợ; đánh số thứ tự liên tục phiếu xuất kho và hóa đơn."
+              ],
+              example: "Ví dụ: Nếu nhân viên thu tiền đồng thời giữ sổ chi tiết phải thu khách hàng, người này có thể biển thủ tiền khách trả rồi tự ý xóa nợ hoặc ghi giảm doanh thu."
+            },
+            {
+              code: "2.2",
+              title: "2.2. Kiểm tra cơ sở dẫn liệu Phát sinh, Đúng kỳ và Kiểm tra hai chiều",
+              content: "Để tránh kiểm tra nhầm chiều chứng từ, kiểm toán viên phải phân biệt rõ hướng lần theo chứng từ theo từng cơ sở dẫn liệu:",
+              bullets: [
+                "<strong>Tính phát sinh (Occurrence — chống khai khống doanh thu):</strong> Chọn mẫu từ <em>Sổ kế toán doanh thu (TK 511)</em> lần ngược về <em>Hóa đơn, Phiếu xuất kho và Biên bản giao hàng đã có xác nhận của người mua</em>.",
+                "<strong>Tính đầy đủ (Completeness — chống bỏ sót doanh thu):</strong> Chọn mẫu từ <em>Phiếu xuất kho / Biên bản giao hàng thực tế</em> lần xuôi lên <em>Hóa đơn và Sổ kế toán doanh thu</em>.",
+                "<strong>Tính đúng kỳ (Cut-off):</strong> Kiểm tra các nghiệp vụ giao hàng và lập hóa đơn trong vài ngày trước và sau ngày khóa sổ (31/12) để đảm bảo doanh thu ghi nhận đúng kỳ chuyển giao quyền sở hữu và rủi ro."
+              ],
+              example: "Ví dụ: Ngày 29/12 xuất hóa đơn bán hàng 120 triệu đồng nhưng đến 03/01 năm sau hàng mới xuất kho giao cho khách. Doanh thu 120 triệu ghi nhận sai kỳ, cần điều chỉnh giảm doanh thu năm nay."
+            },
+            {
+              code: "2.3",
+              title: "2.3. Xác nhận nợ phải thu, dự phòng phải thu khó đòi và kiểm toán tiền",
+              content: "Thủ tục cơ bản trọng tâm đối với số dư cuối kỳ của Phải thu khách hàng (TK 131) và Tiền (TK 111, 112):",
+              bullets: [
+                "<strong>Gửi thư xác nhận nợ phải thu (Dạng khẳng định / Phủ định):</strong> Kiểm toán viên trực tiếp kiểm soát việc gửi và nhận thư xác nhận từ khách hàng để chứng minh tính hiện hữu và quyền sở hữu của khoản phải thu.",
+                "<strong>Đánh giá dự phòng phải thu khó đòi:</strong> Phân tích bảng tuổi nợ (aging schedule), kiểm tra việc thu tiền sau ngày khóa sổ để đánh giá tính đầy đủ và chính xác của mức trích lập dự phòng.",
+                "<strong>Kiểm kê tiền mặt & Đối chiếu ngân hàng:</strong> Chứng kiến kiểm kê quỹ tiền mặt tại ngày khóa sổ (có mặt thủ quỹ); gửi thư xác nhận số dư ngân hàng và kiểm tra Bảng chỉnh hợp tiền gửi ngân hàng (xử lý séc đang đi đường, tiền đang chuyển)."
+              ],
+              example: "Ví dụ: Số dư sổ kế toán TK 112 là 850 triệu, sao kê ngân hàng ngày 31/12 là 800 triệu. Kiểm tra bảng chỉnh hợp thấy khoản 50 triệu khách hàng nộp chiều 31/12 ngân hàng ghi Có ngày 02/01 (tiền đang chuyển) → Chênh lệch hợp lý."
+            }
+          ],
+          reasoningChain: {
+            risk: "Đơn vị ghi nhận doanh thu khống hoặc ghi nhận sớm các lô hàng cuối tháng 12 chưa giao cho khách.",
+            assertion: "Tính phát sinh (Occurrence) và Tính đúng kỳ (Cut-off) của Doanh thu & Phải thu khách hàng.",
+            control: "Hệ thống chỉ cho phép lập hóa đơn và ghi sổ doanh thu sau khi có phiếu xuất kho và biên bản giao nhận được ký duyệt.",
+            procedure: "Kiểm tra khóa sổ (cut-off) các hóa đơn quanh ngày 31/12, đối chiếu ngày trên biên bản giao nhận thực tế.",
+            evidence: "Hóa đơn ngày 29/12 nhưng phiếu xuất kho và vận đơn đề ngày 03/01 năm sau.",
+            conclusion: "Ghi giảm doanh thu, phải thu khách hàng và hoàn nhập giá vốn, hàng tồn kho tương ứng tại ngày 31/12."
+          },
+          testComparison: {
+            toc: "Chọn mẫu 25 đơn đặt hàng để kiểm tra chữ ký phê duyệt hạn mức tín dụng và đối chiếu số thứ tự liên tục của phiếu xuất kho.",
+            substantive: "Gửi thư xác nhận số dư nợ phải thu tới 20 khách hàng lớn tại ngày 31/12; kiểm tra chứng từ giao hàng của 15 hóa đơn cuối tháng 12 và đầu tháng 1."
+          }
+        },
+        {
+          id: 3,
+          shortTitle: "Chương 3",
+          title: "Chương 3: Kiểm toán hàng tồn kho và phải trả người bán",
+          weeks: "Tuần 6 – 8",
+          clos: ["G1.1", "G1.2", "G2.1", "G2.2", "G2.3"],
+          summary: "Chứng kiến kiểm kê hai chiều (3.3.1), tính giá gốc và giá trị thuần có thể thực hiện được NRV (3.3.2), tìm nợ phải trả chưa ghi nhận (3.3.3).",
+          sections: [
+            {
+              code: "3.1",
+              title: "3.1. Mục tiêu và căn cứ kiểm toán hàng tồn kho – phải trả người bán",
+              content: "Hàng tồn kho (TK 152, 153, 155, 156) có chủng loại đa dạng, dễ hư hỏng, lỗi thời và ảnh hưởng trực tiếp đến Giá vốn hàng bán. Phải trả người bán (TK 331) thường có rủi ro khai thiếu (bỏ sót nợ).",
+              bullets: [
+                "<strong>Mục tiêu kiểm toán:</strong> Xác minh hàng tồn kho thực tế hiện hữu, thuộc quyền sở hữu của đơn vị, được tính giá gốc và lập dự phòng đúng đắn; nợ phải trả người bán được ghi nhận đầy đủ, đúng kỳ và đúng giá trị.",
+                "<strong>Căn cứ kiểm toán:</strong> Sổ kho (thẻ kho), sổ chi tiết vật tư hàng hóa, bảng tổng hợp nhập – xuất – tồn, biên bản kiểm kê, đơn đặt hàng, phiếu nhập kho, biên bản kiểm nghiệm, hóa đơn mua hàng, hợp đồng kinh tế và sổ chi tiết TK 331."
+              ],
+              example: "Ví dụ: Lô hàng nhận giữ hộ hoặc hàng nhận bán đại lý không thuộc quyền sở hữu của doanh nghiệp nên không được ghi nhận vào chỉ tiêu Hàng tồn kho trên Bảng cân đối kế toán."
+            },
+            {
+              code: "3.2",
+              title: "3.2. Kiểm soát nội bộ đối với hàng tồn kho và mua hàng – thanh toán",
+              content: "Hệ thống kiểm soát nội bộ hữu hiệu giúp ngăn ngừa thất thoát vật tư và ghi nhận sai lệch nghĩa vụ thanh toán với nhà cung cấp:",
+              bullets: [
+                "<strong>Phân tách nhiệm vụ:</strong> Tách biệt bộ phận đề nghị mua hàng, bộ phận đặt hàng, bộ phận nhận hàng (thủ kho) và bộ phận kế toán thanh toán.",
+                "<strong>Kiểm soát chứng từ kho:</strong> Đánh số thứ tự liên tục phiếu nhập kho, phiếu xuất kho; thủ kho lập phiếu nhập độc lập theo số đếm thực tế; định kỳ đối chiếu giữa thẻ kho của thủ kho với sổ kế toán chi tiết."
+              ],
+              example: "Ví dụ: Thủ kho khi nhận hàng lập Phiếu nhập kho độc lập dựa trên số đếm thực tế, không sao chép mù quáng số lượng trên đơn đặt hàng."
+            },
+            {
+              code: "3.3",
+              title: "3.3. Các thủ tục kiểm toán trọng tâm (3.3.1 – 3.3.3)",
+              content: "Kiểm toán viên thực hiện đồng bộ ba nhóm thủ tục cơ bản đối với Hàng tồn kho và Phải trả người bán:",
+              bullets: [
+                "<strong>3.3.1. Chứng kiến kiểm kê hàng tồn kho hai chiều:</strong> (1) Chọn mẫu trên <em>Bảng tổng hợp tồn kho</em> đếm thực tế tại kho để kiểm tra <strong>Tính hiện hữu</strong>; (2) Chọn mẫu hàng hóa <em>đang có thực tế trong kho</em> đối chiếu ngược lên bảng tổng hợp tồn kho để kiểm tra <strong>Tính đầy đủ</strong>.",
+                "<strong>3.3.2. Kiểm tra giá gốc và lập dự phòng giảm giá HTK (NRV):</strong> Kiểm tra tính nhất quán của phương pháp tính giá xuất kho (Bình quân gia quyền, FIFO); tính giá trị thuần có thể thực hiện được (NRV = Giá bán ước tính − Chi phí hoàn thiện và tiêu thụ ước tính) để trích lập dự phòng khi NRV &lt; Giá gốc.",
+                "<strong>3.3.3. Rà soát thanh toán sau kỳ và phiếu nhập kho chưa có hóa đơn:</strong> Kiểm tra các khoản chi tiền trong tháng 1 năm sau và tập phiếu nhập kho cuối tháng 12 chưa nhận được hóa đơn GTGT để phát hiện nợ phải trả người bán bị bỏ sót cuối năm."
+              ],
+              example: "Ví dụ: Hàng trị giá 90 triệu đồng đã nhập kho ngày 28/12 và còn tồn trong kho cuối năm, nhưng đầu tháng 1 người bán mới gửi hóa đơn nên kế toán chưa ghi sổ → Cần ghi bổ sung Nợ Hàng tồn kho 90 triệu / Có Phải trả cho người bán 90 triệu."
+            }
+          ],
+          reasoningChain: {
+            risk: "Hàng hóa đã nhận và thuộc quyền sở hữu cuối năm nhưng chưa có hóa đơn nên kế toán bỏ sót không ghi sổ.",
+            assertion: "Tính đầy đủ (Completeness) của Hàng tồn kho và Phải trả người bán tại ngày 31/12.",
+            control: "Thủ kho lập phiếu nhập kho đánh số liên tục ngay khi nhận hàng và chuyển ngay cho kế toán theo dõi hàng về chưa có hóa đơn.",
+            procedure: "Kiểm tra các phiếu nhập kho cuối tháng 12 chưa đối chiếu được với hóa đơn mua hàng; soát xét thanh toán sau kỳ.",
+            evidence: "Phiếu nhập kho và biên bản giao nhận ký ngày 28/12 xác nhận hàng đã nhập kho trước 31/12.",
+            conclusion: "Đề xuất bút toán ghi tăng Hàng tồn kho và tăng Phải trả người bán tương ứng tại ngày khóa sổ."
+          },
+          testComparison: {
+            toc: "Kiểm tra mẫu 30 chứng từ thanh toán để xác nhận có đủ bộ 3 chứng từ (Đơn đặt hàng, Phiếu nhập kho, Hóa đơn) và chữ ký duyệt chi.",
+            substantive: "Chứng kiến kiểm kê thực tế kho hàng ngày 31/12; kiểm tra các khoản thanh toán trong tháng 1 năm sau để tìm nợ phải trả chưa ghi nhận."
+          }
+        },
+        {
+          id: 4,
+          shortTitle: "Chương 4",
+          title: "Chương 4: Kiểm toán phải trả người lao động và phải trả khác",
+          weeks: "Tuần 9 – 11",
+          clos: ["G1.1", "G1.2", "G2.1", "G2.2", "G2.3"],
+          summary: "Phân tách nhiệm vụ tiền lương, đối chiếu hồ sơ nhân sự và chấm công, tính lại lương, nghĩa vụ trích trước cuối kỳ và phân loại phải trả khác.",
+          sections: [
+            {
+              code: "4.1",
+              title: "4.1. Mục tiêu, căn cứ và phân tách công việc trong chu trình tiền lương",
+              content: "Chi phí tiền lương và phải trả người lao động (TK 334) dễ xảy ra gian lận nhân viên khống (nhân viên ma) hoặc tính sai lương, bỏ sót nghĩa vụ lương tháng cuối năm.",
+              bullets: [
+                "<strong>Căn cứ kiểm toán:</strong> Hợp đồng lao động, quyết định tuyển dụng/tăng lương/thôi việc, bảng chấm công, bảng thanh toán tiền lương, chứng từ chi trả lương qua ngân hàng hoặc ký nhận tiền mặt, sổ cái TK 334, 338.",
+                "<strong>Phân tách công việc (Segregation of duties):</strong> Tách biệt 4 chức năng: (1) Quản lý nhân sự (tuyển dụng, mức lương); (2) Chấm công tại bộ phận; (3) Tính lương tại phòng kế toán; (4) Chi trả lương."
+              ],
+              example: "Ví dụ: Nếu trưởng bộ phận vừa tự chấm công vừa tự phát tiền mặt trực tiếp cho nhân viên, người đó có thể giữ tên nhân viên đã nghỉ việc trên bảng chấm công để chiếm đoạt tiền lương."
+            },
+            {
+              code: "4.2",
+              title: "4.2. Thủ tục kiểm toán cơ bản với tiền lương và nghĩa vụ cuối kỳ",
+              content: "Kiểm toán viên kết hợp phân tích biến động chi phí lương theo tháng/bộ phận với kiểm tra chi tiết:",
+              bullets: [
+                "<strong>Đối chiếu hồ sơ nhân sự và chấm công:</strong> Chọn mẫu nhân viên trên bảng lương đối chiếu với hồ sơ nhân sự (xác nhận nhân viên có thật, đúng mức lương thỏa thuận) và bảng chấm công (xác nhận có làm việc thực tế).",
+                "<strong>Tính lại (Recalculation):</strong> Kiểm tra lại công thức tính tổng thu nhập, các khoản khấu trừ và số thực lĩnh trên bảng lương.",
+                "<strong>Kiểm tra nghĩa vụ lương cuối kỳ & thanh toán sau kỳ:</strong> Kiểm tra bảng lương tháng 12 (thường chi trả vào đầu tháng 1 năm sau) và các khoản thưởng tháng 13 có cam kết rõ ràng để đảm bảo đã ghi nhận đầy đủ vào chi phí trong năm và số dư Có TK 334 cuối năm."
+              ],
+              example: "Ví dụ: Lương bộ phận quản lý doanh nghiệp tháng 12 là 65 triệu đồng, thanh toán vào ngày 05/01 năm sau nhưng kế toán chưa hạch toán cuối năm → Cần ghi Nợ Chi phí QLDN / Có Phải trả NLĐ: 65 triệu đồng."
+            },
+            {
+              code: "4.3",
+              title: "4.3. Kiểm toán Phải trả, phải nộp khác (TK 338) và phân loại đúng đắn",
+              content: "Khoản mục Phải trả khác bao gồm nhiều nội dung đa dạng như kinh phí công đoàn, bảo hiểm xã hội/y tế/thất nghiệp, nhận ký quỹ/ký cược, cổ tức phải trả, tài sản thừa chờ xử lý.",
+              bullets: [
+                "<strong>Kiểm tra tính đầy đủ và nghĩa vụ:</strong> Đối chiếu thông báo đối chiếu đóng bảo hiểm với cơ quan BHXH; kiểm tra biên bản họp Đại hội đồng cổ đông về nghị quyết chia cổ tức.",
+                "<strong>Phân loại đúng đắn (Classification):</strong> Tách bạch phải trả ngắn hạn và phải trả dài hạn (ví dụ: nhận ký quỹ dài hạn); không bù trừ tùy tiện số dư Nợ và số dư Có của các đối tượng khác nhau; phân biệt giữa Phải trả khác với Doanh thu chưa thực hiện hoặc Dự phòng phải trả."
+              ],
+              example: "Ví dụ: Khoản tiền khách hàng đặt cọc thuê mặt bằng trong 3 năm trị giá 300 triệu đồng được kế toán trình bày vào chỉ tiêu Phải trả ngắn hạn khác → Sai phân loại, cần điều chỉnh sang Phải trả dài hạn khác."
+            }
+          ],
+          reasoningChain: {
+            risk: "Doanh nghiệp trả lương tháng 12 vào đầu tháng 1 nên bỏ sót chưa ghi nhận chi phí và nợ phải trả NLĐ cuối năm.",
+            assertion: "Tính đầy đủ (Completeness) của Phải trả người lao động và Tính đúng kỳ của Chi phí nhân công.",
+            control: "Kế toán tổng hợp có bảng kiểm khóa sổ cuối năm bắt buộc đối chiếu bảng lương tháng 12 với bút toán hạch toán trên sổ cái.",
+            procedure: "Kiểm tra chứng từ chi trả lương trong tháng 1 năm sau; đối chiếu bảng lương tháng 12 với sổ chi tiết TK 334.",
+            evidence: "Bảng lương tháng 12 đã duyệt và ủy nhiệm chi ngày 05/01 trả lương tháng 12 số tiền 65 triệu đồng.",
+            conclusion: "Đề xuất bút toán ghi nhận Chi phí quản lý doanh nghiệp và Phải trả người lao động 65 triệu đồng tại ngày 31/12."
+          },
+          testComparison: {
+            toc: "Chọn mẫu 20 nhân viên trên bảng lương để kiểm tra hợp đồng lao động, bảng chấm công có chữ ký trưởng bộ phận và phê duyệt bảng lương.",
+            substantive: "Tính lại toàn bộ bảng lương tháng 12; kiểm tra chứng từ chi lương tháng 1 năm sau để xác minh nghĩa vụ lương tồn đọng tại 31/12."
+          }
+        },
+        {
+          id: 5,
+          shortTitle: "Chương 5",
+          title: "Chương 5: Kiểm toán chi phí bán hàng và chi phí quản lý doanh nghiệp",
+          weeks: "Tuần 12 – 13",
+          clos: ["G1.1", "G1.2", "G2.1", "G2.2", "G2.3"],
+          summary: "Kiểm soát phê duyệt chi tiêu, kiểm tra chứng từ nghiệm thu, đúng kỳ, phân loại bộ phận, phân bổ chi phí trả trước và vốn hóa sai.",
+          sections: [
+            {
+              code: "5.1",
+              title: "5.1. Mục tiêu, căn cứ và kiểm soát phê duyệt chi phí thời kỳ",
+              content: "Chi phí bán hàng (TK 641) và Chi phí quản lý doanh nghiệp (TK 642) tập hợp nhiều khoản chi đa dạng (dịch vụ mua ngoài, tiếp khách, quảng cáo, thuê văn phòng, khấu hao, công cụ dụng cụ).",
+              bullets: [
+                "<strong>Căn cứ kiểm toán:</strong> Sổ chi tiết TK 641, 642, 242; hợp đồng dịch vụ, biên bản nghiệm thu, bảng phân bổ chi phí trả trước, hóa đơn GTGT, phiếu chi/ủy nhiệm chi, quy chế chi tiêu nội bộ.",
+                "<strong>Kiểm soát phê duyệt:</strong> Mọi khoản chi phải phù hợp ngân sách/định mức được duyệt, có đầy đủ đề nghị thanh toán, chứng từ chứng minh dịch vụ đã hoàn thành và chữ ký phê duyệt đúng thẩm quyền."
+              ],
+              example: "Ví dụ: Một hóa đơn tư vấn pháp lý 80 triệu đồng chỉ có hóa đơn tài chính mà không có hợp đồng và biên bản nghiệm thu công việc → Thiếu bằng chứng về tính phát sinh và phục vụ hoạt động kinh doanh."
+            },
+            {
+              code: "5.2",
+              title: "5.2. Phân loại bộ phận, tính đúng kỳ và phân bổ chi phí trả trước (TK 242)",
+              content: "Kiểm toán viên sử dụng thủ tục phân tích biến động chi phí theo tháng và so với năm trước để khoanh vùng bất thường:",
+              bullets: [
+                "<strong>Phân loại đúng bộ phận:</strong> Phân biệt chi phí phục vụ bán hàng (vận chuyển hàng bán, lương nhân viên kinh doanh, thuê showroom — TK 641) với chi phí quản lý chung (thuê văn phòng trụ sở, lương ban giám đốc, kiểm toán — TK 642) và chi phí sản xuất (TK 627).",
+                "<strong>Phân bổ chi phí trả trước (TK 242):</strong> Các khoản chi trả trước phục vụ nhiều kỳ kế toán (thuê văn phòng, bảo hiểm, phần mềm, sửa chữa lớn công cụ) phải được ghi nhận vào TK 242 và phân bổ đều/hợp lý theo thời gian sử dụng, không ghi một lần toàn bộ vào chi phí khi chi tiền.",
+                "<strong>Tính đúng kỳ:</strong> Rà soát hóa đơn dịch vụ điện, nước, viễn thông, vận chuyển phát sinh tháng 12 nhận hóa đơn vào tháng 1."
+              ],
+              example: "Ví dụ: Ngày 01/10 trả trước 120 triệu đồng tiền dịch vụ bảo trì hệ thống quản lý cho 12 tháng nhưng kế toán ghi hết 120 triệu vào TK 642. Trong năm chỉ dùng 3 tháng (10, 11, 12) = 30 triệu → Cần điều chỉnh giảm chi phí 90 triệu và ghi tăng Chi phí trả trước (TK 242)."
+            },
+            {
+              code: "5.3",
+              title: "5.3. Nhận diện vốn hóa sai chi phí thời kỳ vào Tài sản cố định",
+              content: "Khi doanh nghiệp muốn làm tăng lợi nhuận trong kỳ, một thủ thuật phổ biến là vốn hóa sai các khoản chi phí sửa chữa bảo dưỡng định kỳ hoặc chi phí quản lý vào nguyên giá Tài sản cố định (TK 211).",
+              bullets: [
+                "<strong>Nguyên tắc phân biệt:</strong> Chỉ được ghi tăng nguyên giá TSCĐ (vốn hóa) nếu khoản chi chắc chắn làm tăng lợi ích kinh tế trong tương lai (kéo dài thời gian sử dụng hữu ích, tăng công suất hoặc cải thiện đáng kể chất lượng sản phẩm).",
+                "<strong>Chi phí thời kỳ:</strong> Các khoản chi nhằm duy trì trạng thái hoạt động bình thường của tài sản (sơn sửa văn phòng, bảo dưỡng định kỳ máy móc, thay thế linh kiện hao mòn thông thường) phải ghi nhận ngay vào chi phí sản xuất hoặc chi phí bán hàng, quản lý doanh nghiệp."
+              ],
+              example: "Ví dụ: Chi 150 triệu đồng sơn lại tường và thay thảm văn phòng trụ sở nhưng kế toán ghi tăng nguyên giá nhà văn phòng (TK 211) → Sai nguyên tắc kế toán, cần điều chỉnh giảm nguyên giá TSCĐ (và khấu hao nếu có), ghi tăng Chi phí quản lý doanh nghiệp."
+            }
+          ],
+          reasoningChain: {
+            risk: "Kế toán hạch toán thẳng toàn bộ khoản trả trước 12 tháng vào chi phí một kỳ làm chi phí quản lý tăng cao bất thường.",
+            assertion: "Tính chính xác (Accuracy), Phân loại (Classification) và Đúng kỳ (Cut-off) của Chi phí QLDN và Chi phí trả trước.",
+            control: "Kế toán trưởng rà soát các chứng từ chi dịch vụ có giá trị lớn và thời hạn hợp đồng trên 1 kỳ kế toán trước khi khóa sổ.",
+            procedure: "Phân tích biến động chi phí tháng 10–12; kiểm tra hợp đồng dịch vụ và tính lại bảng phân bổ chi phí trả trước.",
+            evidence: "Hợp đồng dịch vụ quản lý 120 triệu đồng thời hạn 12 tháng bắt đầu từ 01/10 đến 30/09 năm sau.",
+            conclusion: "Ghi tăng Chi phí trả trước (TK 242) và giảm Chi phí quản lý doanh nghiệp (TK 642) phần 9 tháng chưa sử dụng (90 triệu đồng)."
+          },
+          testComparison: {
+            toc: "Kiểm tra mẫu 25 phiếu chi / ủy nhiệm chi chi phí quản lý để xác nhận chữ ký duyệt chi theo đúng quy chế tài chính.",
+            substantive: "Tính lại bảng phân bổ TK 242; chọn mẫu các khoản ghi tăng TSCĐ trong năm để kiểm tra xem có khoản chi phí thời kỳ nào bị vốn hóa sai không."
+          }
+        }
+      ];
+
+      /* =====================================================================
+         2. THẺ NHỚ (20 THẺ — 4 THẺ MỖI CHƯƠNG)
+         ===================================================================== */
+      const FLASHCARDS = [
+        // Chương 1
+        { chapter: 1, front: "Sự đảm bảo hợp lý trong kiểm toán tài chính là gì?", back: "Là mức độ đảm bảo cao nhưng không tuyệt đối, do các hạn chế vốn có của kiểm toán (chọn mẫu, hạn chế của kiểm soát nội bộ, bằng chứng mang tính thuyết phục). (G1.1)" },
+        { chapter: 1, front: "Phân biệt trách nhiệm lập BCTC và trách nhiệm kiểm toán BCTC?", back: "Ban Giám đốc đơn vị chịu trách nhiệm lập và trình bày BCTC trung thực, hợp lý và duy trì kiểm soát nội bộ. Kiểm toán viên chịu trách nhiệm đưa ra ý kiến độc lập về BCTC đó. (G1.1)" },
+        { chapter: 1, front: "Khi nào phát hành Ý kiến ngoại trừ thay vì Ý kiến trái ngược?", back: "Khi có sai sót đã xác định ở mức độ TRỌNG YẾU nhưng KHÔNG LAN TỎA đến toàn bộ BCTC, và đơn vị từ chối điều chỉnh. (G1.3)" },
+        { chapter: 1, front: "Phân biệt Ý kiến trái ngược và Từ chối đưa ra ý kiến?", back: "Cả hai đều gắn với mức độ trọng yếu VÀ lan tỏa. Ý kiến trái ngược dùng khi ĐÃ CÓ ĐỦ bằng chứng chứng minh BCTC sai sót lan tỏa; Từ chối đưa ra ý kiến dùng khi THIẾU BẰNG CHỨNG (giới hạn phạm vi nghiêm trọng). (G1.3)" },
+
+        // Chương 2
+        { chapter: 2, front: "Chiều kiểm tra chứng từ đối với cơ sở dẫn liệu Tính phát sinh của doanh thu?", back: "Lần ngược từ Sổ kế toán doanh thu (TK 511) về Hóa đơn, Phiếu xuất kho và Biên bản giao nhận hàng có xác nhận của người mua (chống khai khống). (G2.2)" },
+        { chapter: 2, front: "Chiều kiểm tra chứng từ đối với cơ sở dẫn liệu Tính đầy đủ của doanh thu?", back: "Lần xuôi từ Phiếu xuất kho / Biên bản giao hàng thực tế lên Hóa đơn và Sổ kế toán doanh thu (chống bỏ sót doanh thu). (G2.2)" },
+        { chapter: 2, front: "Thử nghiệm khóa sổ (Cut-off) doanh thu nhằm mục đích gì?", back: "Kiểm tra các giao dịch bán hàng vài ngày trước và sau ngày kết thúc niên độ (31/12) để đảm bảo doanh thu được ghi nhận đúng kỳ chuyển giao quyền sở hữu và rủi ro. (G2.2)" },
+        { chapter: 2, front: "Thủ tục quan trọng nhất chứng minh tính hiện hữu của Phải thu khách hàng cuối kỳ?", back: "Gửi thư xác nhận nợ phải thu trực tiếp từ kiểm toán viên tới khách hàng và kiểm tra việc thu tiền sau ngày khóa sổ. (G2.2)" },
+
+        // Chương 3
+        { chapter: 3, front: "Kiểm kê hàng tồn kho hai chiều thực hiện như thế nào?", back: "(1) Từ sổ/bảng tổng hợp tồn kho đếm thực tế tại kho → kiểm tra Tính hiện hữu; (2) Từ hàng thực tế trong kho đối chiếu ngược lên sổ → kiểm tra Tính đầy đủ. (G2.2)" },
+        { chapter: 3, front: "Giá trị thuần có thể thực hiện được (NRV) của hàng tồn kho tính ra sao?", back: "NRV = Giá bán ước tính trong kỳ sản xuất kinh doanh bình thường trừ (-) Chi phí ước tính để hoàn thành sản phẩm và chi phí ước tính cần thiết cho việc tiêu thụ chúng. (G2.1)" },
+        { chapter: 3, front: "Mục đích của thủ tục rà soát thanh toán sau ngày khóa sổ (3.3.2)?", back: "Phát hiện các khoản nợ phải trả người bán đã phát sinh trước 31/12 nhưng bị bỏ sót chưa ghi sổ cuối năm (thanh toán vào tháng 1 năm sau). (G2.2)" },
+        { chapter: 3, front: "Xử lý khi hàng đã nhập kho ngày 28/12 nhưng hóa đơn đến vào tháng 1 năm sau?", back: "Do quyền sở hữu đã chuyển giao trước 31/12, kế toán phải ghi nhận tăng Hàng tồn kho và tăng Phải trả người bán theo giá tạm tính tại ngày 31/12. (G2.3)" },
+
+        // Chương 4
+        { chapter: 4, front: "4 chức năng cần phân tách trong kiểm soát nội bộ chu trình tiền lương?", back: "(1) Quản lý nhân sự (tuyển dụng, mức lương); (2) Chấm công; (3) Tính lương; (4) Chi trả lương. (G1.2)" },
+        { chapter: 4, front: "Tại sao cần đối chiếu bảng lương với hồ sơ nhân sự và bảng chấm công?", back: "Để ngăn ngừa và phát hiện gian lận trả lương cho 'nhân viên khống' (đã nghỉ việc hoặc không tồn tại) và đảm bảo tính đúng giờ công làm việc thực tế. (G2.2)" },
+        { chapter: 4, front: "Kiểm tra nghĩa vụ tiền lương cuối kỳ tập trung vào nội dung gì?", back: "Đảm bảo tiền lương tháng 12 (chi trả vào tháng 1 năm sau) và các khoản thưởng có cam kết rõ ràng đã được hạch toán đầy đủ vào chi phí trong năm và số dư Có TK 334 cuối năm. (G2.1)" },
+        { chapter: 4, front: "Những lưu ý chính khi kiểm tra phân loại Phải trả, phải nộp khác (TK 338)?", back: "Tách bạch ngắn hạn và dài hạn (như nhận ký quỹ dài hạn); không bù trừ tùy tiện số dư Nợ và Có giữa các đối tượng khác nhau. (G2.1)" },
+
+        // Chương 5
+        { chapter: 5, front: "Tiêu chí phân biệt chi phí được vốn hóa vào TSCĐ với chi phí thời kỳ?", back: "Chỉ vốn hóa nếu khoản chi làm tăng lợi ích kinh tế trong tương lai (kéo dài tuổi thọ, tăng công suất). Chi phí bảo dưỡng, sửa chữa duy trì hoạt động bình thường phải ghi nhận ngay vào chi phí trong kỳ. (G2.1)" },
+        { chapter: 5, front: "Sai sót thường gặp đối với Chi phí trả trước (TK 242) trong kỳ?", back: "Ghi thẳng toàn bộ khoản chi trả trước phục vụ nhiều kỳ (ví dụ thuê văn phòng 12 tháng) vào chi phí một kỳ, hoặc tính sai số tháng phân bổ trong năm. (G2.1)" },
+        { chapter: 5, front: "Phân biệt phạm vi ghi nhận của TK 641 và TK 642?", back: "TK 641 tập hợp chi phí phục vụ khâu tiêu thụ sản phẩm/hàng hóa (vận chuyển hàng bán, showroom, nhân viên bán hàng); TK 642 tập hợp chi phí quản lý chung toàn doanh nghiệp. (G1.1)" },
+        { chapter: 5, front: "Bằng chứng cần thiết cho một khoản chi phí dịch vụ quản lý mua ngoài?", back: "Hợp đồng cung cấp dịch vụ, biên bản nghiệm thu bàn giao kết quả dịch vụ thực tế, hóa đơn hợp pháp và chứng từ thanh toán được phê duyệt đúng thẩm quyền. (G2.2)" }
+      ];
+
+      /* =====================================================================
+         3. NGÂN HÀNG TRẮC NGHIỆM (25 CÂU — 5 CÂU MỖI CHƯƠNG)
+         ===================================================================== */
+      const QUIZ_BANK = [
+        // Chương 1
+        {
+          id: "q1_1", chapter: 1,
+          question: "Phát biểu nào sau đây đúng nhất về trách nhiệm trong cuộc kiểm toán báo cáo tài chính?",
+          options: [
+            "Ban Giám đốc chịu trách nhiệm lập BCTC trung thực, hợp lý; kiểm toán viên chịu trách nhiệm đưa ra ý kiến về BCTC.",
+            "Kiểm toán viên chịu trách nhiệm lập BCTC thay cho đơn vị nếu đơn vị thiếu nhân sự kế toán.",
+            "Kiểm toán viên đảm bảo tuyệt đối rằng BCTC không còn bất kỳ sai sót nhỏ nào.",
+            "Ban Giám đốc chịu trách nhiệm phát hành báo cáo kiểm toán sau khi đối chiếu với kiểm toán viên."
+          ],
+          correctIndex: 0,
+          explanation: "Ban Giám đốc đơn vị chịu trách nhiệm lập, trình bày BCTC và duy trì kiểm soát nội bộ; kiểm toán viên độc lập chịu trách nhiệm thu thập bằng chứng để đưa ra ý kiến kiểm toán ở mức đảm bảo hợp lý."
+        },
+        {
+          id: "q1_2", chapter: 1,
+          question: "Kiểm toán viên thu thập được đầy đủ bằng chứng cho thấy hàng tồn kho bị ghi sai tăng 400 triệu đồng (vượt mức trọng yếu nhưng không lan tỏa toàn BCTC) và đơn vị từ chối điều chỉnh. Kiểm toán viên nên đưa ra ý kiến nào?",
+          options: [
+            "Ý kiến ngoại trừ",
+            "Ý kiến chấp nhận toàn phần",
+            "Ý kiến trái ngược",
+            "Từ chối đưa ra ý kiến"
+          ],
+          correctIndex: 0,
+          explanation: "Đã có đủ bằng chứng về sai sót ở mức trọng yếu nhưng không lan tỏa đến toàn bộ BCTC và đơn vị không điều chỉnh → Ý kiến ngoại trừ."
+        },
+        {
+          id: "q1_3", chapter: 1,
+          question: "Trường hợp nào sau đây dẫn đến việc kiểm toán viên phải phát hành 'Từ chối đưa ra ý kiến'?",
+          options: [
+            "Bị giới hạn phạm vi kiểm toán nghiêm trọng khiến không thể thu thập đủ bằng chứng thích hợp và ảnh hưởng có thể trọng yếu và lan tỏa.",
+            "Đã có đủ bằng chứng chứng minh BCTC có sai sót trọng yếu và lan tỏa.",
+            "Có một sai sót nhỏ dưới mức trọng yếu nhưng đơn vị không đồng ý điều chỉnh.",
+            "Đơn vị thay đổi phương pháp khấu hao hợp lý và đã thuyết minh đầy đủ trên BCTC."
+          ],
+          correctIndex: 0,
+          explanation: "Từ chối đưa ra ý kiến áp dụng khi không thể thu thập đầy đủ bằng chứng thích hợp (giới hạn phạm vi) và ảnh hưởng có thể vừa trọng yếu vừa lan tỏa."
+        },
+        {
+          id: "q1_4", chapter: 1,
+          question: "Vì sao kiểm toán tài chính chỉ mang lại 'sự đảm bảo hợp lý' thay vì 'sự đảm bảo tuyệt đối'?",
+          options: [
+            "Do kiểm toán sử dụng phương pháp chọn mẫu, hạn chế vốn có của kiểm soát nội bộ và phần lớn bằng chứng mang tính thuyết phục.",
+            "Do kiểm toán viên không được phép xem sổ cái của doanh nghiệp.",
+            "Do chuẩn mực kiểm toán cấm kiểm toán viên kiểm tra các nghiệp vụ cuối năm.",
+            "Do thời gian kiểm toán luôn giới hạn trong một ngày làm việc."
+          ],
+          correctIndex: 0,
+          explanation: "Những hạn chế vốn có như chọn mẫu, khả năng thông đồng trong kiểm soát nội bộ và tính thuyết phục của bằng chứng khiến kiểm toán chỉ đạt sự đảm bảo hợp lý."
+        },
+        {
+          id: "q1_5", chapter: 1,
+          question: "Mục đích chính của tài liệu, hồ sơ kiểm toán (giấy làm việc) là gì?",
+          options: [
+            "Cung cấp bằng chứng về cơ sở đưa ra kết luận kiểm toán và chứng minh cuộc kiểm toán tuân thủ chuẩn mực.",
+            "Thay thế cho sổ nhật ký chung của đơn vị được kiểm toán.",
+            "Công bố công khai toàn bộ bí mật kinh doanh của khách hàng lên báo chí.",
+            "Miễn trừ hoàn toàn trách nhiệm nghề nghiệp cho chủ nhiệm kiểm toán."
+          ],
+          correctIndex: 0,
+          explanation: "Hồ sơ kiểm toán ghi chép thủ tục đã làm, bằng chứng thu thập và kết luận đạt được, làm cơ sở cho báo cáo kiểm toán và phục vụ soát xét chất lượng."
+        },
+
+        // Chương 2
+        {
+          id: "q2_1", chapter: 2,
+          question: "Để kiểm tra cơ sở dẫn liệu 'Tính phát sinh' (chống ghi nhận khống) của doanh thu bán hàng, kiểm toán viên thực hiện thủ tục nào?",
+          options: [
+            "Chọn mẫu các bút toán trên sổ doanh thu lần ngược về hóa đơn, phiếu xuất kho và biên bản giao nhận có xác nhận của khách hàng.",
+            "Chọn mẫu các phiếu xuất kho lần xuôi lên hóa đơn và sổ doanh thu.",
+            "Kiểm tra bảng tính khấu hao tài sản cố định bộ phận quản lý.",
+            "Gửi thư xác nhận cho nhà cung cấp nguyên vật liệu."
+          ],
+          correctIndex: 0,
+          explanation: "Chiều từ sổ kế toán lần ngược về chứng từ gốc xác nhận giao hàng thực tế giúp phát hiện doanh thu ghi khống không có giao dịch thật."
+        },
+        {
+          id: "q2_2", chapter: 2,
+          question: "Ngày 29/12, đơn vị xuất hóa đơn và ghi doanh thu 120 triệu đồng, nhưng đến ngày 03/01 năm sau hàng mới xuất kho giao cho khách. Sai sót này vi phạm cơ sở dẫn liệu nào?",
+          options: [
+            "Tính đúng kỳ (Cut-off) và Tính phát sinh trong kỳ",
+            "Tính đầy đủ của nợ phải trả người bán",
+            "Phân loại chi phí trả trước",
+            "Quyền sở hữu đối với tài sản cố định"
+          ],
+          correctIndex: 0,
+          explanation: "Tại ngày 31/12 hàng chưa giao và chưa chuyển giao quyền sở hữu/rủi ro nên chưa đủ điều kiện ghi nhận doanh thu của năm hiện hành."
+        },
+        {
+          id: "q2_3", chapter: 2,
+          question: "Thủ tục kiểm toán cơ bản nào cung cấp bằng chứng bên ngoài có độ tin cậy cao về tính hiện hữu của số dư Phải thu khách hàng?",
+          options: [
+            "Gửi thư xác nhận nợ phải thu trực tiếp tới khách hàng",
+            "Phỏng vấn nhân viên bán hàng về uy tín của khách hàng",
+            "Cộng lại sổ nhật ký bán hàng của đơn vị",
+            "Kiểm tra quy chế tuyển dụng nhân viên kế toán"
+          ],
+          correctIndex: 0,
+          explanation: "Thư xác nhận do kiểm toán viên trực tiếp kiểm soát gửi và nhận từ bên thứ ba (khách hàng) là bằng chứng có độ tin cậy cao."
+        },
+        {
+          id: "q2_4", chapter: 2,
+          question: "Hoạt động kiểm soát nội bộ nào giúp ngăn ngừa hiệu quả việc nhân viên biển thủ tiền khách hàng trả nợ rồi xóa nợ trên sổ?",
+          options: [
+            "Phân tách nhiệm vụ giữa người thu tiền/giữ quỹ với người ghi sổ chi tiết phải thu khách hàng.",
+            "Giao cho thủ quỹ kiêm luôn việc đối chiếu công nợ khách hàng.",
+            "Không cần đánh số thứ tự liên tục trên phiếu thu tiền mặt.",
+            "Chỉ kiểm kê quỹ tiền mặt 5 năm một lần."
+          ],
+          correctIndex: 0,
+          explanation: "Phân tách nhiệm vụ giữa bảo quản tài sản (thu tiền) và ghi chép kế toán (sổ chi tiết công nợ) ngăn chặn việc che giấu gian lận."
+        },
+        {
+          id: "q2_5", chapter: 2,
+          question: "Khi đối chiếu số dư Tiền gửi ngân hàng (TK 112) cuối năm, khoản tiền khách hàng đã nộp vào ngân hàng chiều 31/12 nhưng ngân hàng ghi Có vào ngày 02/01 năm sau được gọi là gì?",
+          options: [
+            "Tiền đang chuyển / khoản nộp chưa được ngân hàng ghi Có kịp (chênh lệch thời điểm hợp lý trên bảng chỉnh hợp)",
+            "Gian lận biển thủ tiền mặt tại quỹ",
+            "Nợ phải trả người bán chưa ghi nhận",
+            "Chi phí tài chính phải phân bổ"
+          ],
+          correctIndex: 0,
+          explanation: "Đây là chênh lệch thời điểm ghi nhận bình thường giữa sổ kế toán đơn vị và sao kê ngân hàng, được giải thích trên Bảng chỉnh hợp tiền gửi ngân hàng."
+        },
+
+        // Chương 3
+        {
+          id: "q3_1", chapter: 3,
+          question: "Khi chứng kiến kiểm kê hàng tồn kho, việc kiểm toán viên chọn mẫu một số lô hàng đang xếp trong kho rồi đối chiếu ngược lên Bảng tổng hợp tồn kho nhằm kiểm tra cơ sở dẫn liệu nào?",
+          options: [
+            "Tính đầy đủ (Completeness)",
+            "Tính hiện hữu (Existence)",
+            "Trình bày và thuyết minh",
+            "Tính đúng kỳ của doanh thu"
+          ],
+          correctIndex: 0,
+          explanation: "Đi từ hàng thực tế trong kho đối chiếu ngược lên sổ sách nhằm đảm bảo mọi hàng hóa thực có đều đã được ghi nhận đầy đủ trên sổ."
+        },
+        {
+          id: "q3_2", chapter: 3,
+          question: "Một lô hàng tồn kho có giá gốc 150 triệu đồng, giá bán ước tính 135 triệu đồng và chi phí tiêu thụ ước tính 5 triệu đồng. Cuối năm đơn vị cần xử lý thế nào?",
+          options: [
+            "Trích lập dự phòng giảm giá hàng tồn kho 20 triệu đồng vì giá trị thuần có thể thực hiện được (130 triệu) thấp hơn giá gốc.",
+            "Giữ nguyên giá trị 150 triệu đồng vì chưa bán hàng ra ngoài.",
+            "Ghi tăng giá gốc hàng tồn kho lên 155 triệu đồng.",
+            "Ghi giảm trực tiếp vào doanh thu bán hàng 20 triệu đồng."
+          ],
+          correctIndex: 0,
+          explanation: "NRV = 135 - 5 = 130 triệu đồng < Giá gốc 150 triệu đồng → Mức dự phòng giảm giá HTK cần lập là 150 - 130 = 20 triệu đồng."
+        },
+        {
+          id: "q3_3", chapter: 3,
+          question: "Thủ tục nào hữu hiệu nhất để phát hiện các khoản Phải trả người bán bị bỏ sót chưa ghi nhận tại ngày 31/12?",
+          options: [
+            "Rà soát các khoản thanh toán tiền trong tháng 1 năm sau và kiểm tra các phiếu nhập kho cuối tháng 12 chưa có hóa đơn.",
+            "Gửi thư xác nhận cho các khách hàng mua chịu của doanh nghiệp.",
+            "Tính lại mức khấu hao tài sản cố định vô hình.",
+            "Kiểm tra biên bản kiểm kê quỹ tiền mặt ngày 31/12."
+          ],
+          correctIndex: 0,
+          explanation: "Kiểm tra thanh toán sau ngày khóa sổ và hồ sơ phiếu nhập kho cuối kỳ chưa có hóa đơn giúp phát hiện hàng/dịch vụ đã nhận trước 31/12 nhưng chưa ghi nợ."
+        },
+        {
+          id: "q3_4", chapter: 3,
+          question: "Hàng trị giá 90 triệu đồng đã nhập kho ngày 28/12 và còn trong kho tại ngày khóa sổ, hóa đơn đến vào đầu tháng 1 nên chưa ghi sổ. Bỏ qua thuế, bút toán điều chỉnh cuối năm là:",
+          options: [
+            "Nợ Hàng tồn kho 90 triệu / Có Phải trả người bán 90 triệu",
+            "Nợ Giá vốn hàng bán 90 triệu / Có Hàng tồn kho 90 triệu",
+            "Nợ Phải trả người bán 90 triệu / Có Tiền gửi ngân hàng 90 triệu",
+            "Không cần điều chỉnh vì chưa nhận được hóa đơn GTGT"
+          ],
+          correctIndex: 0,
+          explanation: "Hàng đã thuộc quyền sở hữu và nhập kho ngày 28/12 nên phải ghi nhận tăng Hàng tồn kho và tăng Phải trả người bán theo giá tạm tính."
+        },
+        {
+          id: "q3_5", chapter: 3,
+          question: "Trong kiểm soát nội bộ chu trình mua hàng, việc đối chiếu bộ ba chứng từ trước khi duyệt thanh toán bao gồm những chứng từ nào?",
+          options: [
+            "Đơn đặt hàng, Phiếu nhập kho (báo cáo nhận hàng) và Hóa đơn của người bán",
+            "Hóa đơn bán hàng, Phiếu xuất kho và Giấy báo Có ngân hàng",
+            "Bảng chấm công, Hợp đồng lao động và Bảng thanh toán lương",
+            "Thẻ tài sản cố định, Biên bản thanh lý và Phiếu thu"
+          ],
+          correctIndex: 0,
+          explanation: "Đối chiếu Đơn đặt hàng – Phiếu nhập kho – Hóa đơn đảm bảo hàng đặt đúng nhu cầu, đã thực nhận đủ và tính đúng giá trước khi chi tiền."
+        },
+
+        // Chương 4
+        {
+          id: "q4_1", chapter: 4,
+          question: "Thủ tục kiểm toán nào giúp phát hiện gian lận 'nhân viên khống' (tên có trên bảng lương nhưng không tồn tại hoặc đã nghỉ việc)?",
+          options: [
+            "Đối chiếu danh sách trên bảng thanh toán lương với hồ sơ nhân sự độc lập, quyết định thôi việc và bảng chấm công thực tế.",
+            "Cộng dọc lại tổng cột thực lĩnh trên bảng thanh toán lương.",
+            "Đối chiếu số dư tài khoản 331 với thư xác nhận của nhà cung cấp.",
+            "Kiểm tra hóa đơn tiền điện văn phòng tháng 12."
+          ],
+          correctIndex: 0,
+          explanation: "Đối chiếu bảng lương với hồ sơ phòng nhân sự và chấm công tại bộ phận xác minh người lao động có thật và có làm việc thực tế."
+        },
+        {
+          id: "q4_2", chapter: 4,
+          question: "Tiền lương nhân viên quản lý doanh nghiệp tháng 12 là 65 triệu đồng, thanh toán vào tháng 1 năm sau và kế toán chưa ghi nhận cuối năm. Bỏ qua các khoản trích/khấu trừ, bút toán điều chỉnh là:",
+          options: [
+            "Nợ Chi phí quản lý doanh nghiệp 65 triệu / Có Phải trả người lao động 65 triệu",
+            "Nợ Phải trả người lao động 65 triệu / Có Tiền mặt 65 triệu",
+            "Nợ Chi phí trả trước 65 triệu / Có Chi phí quản lý doanh nghiệp 65 triệu",
+            "Nợ Giá vốn hàng bán 65 triệu / Có Phải trả người bán 65 triệu"
+          ],
+          correctIndex: 0,
+          explanation: "Chi phí lương phát sinh cho tháng 12 phải được ghi nhận vào chi phí của năm hiện hành và nghĩa vụ phải trả người lao động tại 31/12."
+        },
+        {
+          id: "q4_3", chapter: 4,
+          question: "Nguyên tắc phân tách nhiệm vụ trong chu trình tiền lương yêu cầu chức năng nào KHÔNG được kiêm nhiệm với chức năng chi trả lương?",
+          options: [
+            "Phê duyệt nhân sự / chấm công và lập bảng tính lương",
+            "Bảo vệ cổng công ty",
+            "Quản lý kho thành phẩm",
+            "Bán hàng tại cửa hàng giới thiệu sản phẩm"
+          ],
+          correctIndex: 0,
+          explanation: "Người phê duyệt nhân sự, chấm công hoặc lập bảng lương nếu kiêm chi trả lương có thể tự thêm tên khống và chiếm đoạt tiền lương."
+        },
+        {
+          id: "q4_4", chapter: 4,
+          question: "Khi kiểm toán khoản mục Phải trả, phải nộp khác (TK 338), sai sót nào sau đây thuộc về cơ sở dẫn liệu 'Trình bày và phân loại'?",
+          options: [
+            "Trình bày khoản nhận ký quỹ dài hạn 3 năm vào chỉ tiêu Phải trả ngắn hạn khác trên Bảng cân đối kế toán.",
+            "Quên không đếm hàng tồn kho tại kho chi nhánh.",
+            "Ghi nhận sai giá vốn của lô hàng xuất bán ngày 15/10.",
+            "Tính sai mức dự phòng giảm giá đầu tư tài chính."
+          ],
+          correctIndex: 0,
+          explanation: "Khoản nhận ký quỹ có thời hạn 3 năm phải được phân loại là Phải trả dài hạn khác thay vì ngắn hạn."
+        },
+        {
+          id: "q4_5", chapter: 4,
+          question: "Thủ tục 'Tính lại' (Recalculation) trong kiểm toán tiền lương thường được áp dụng như thế nào?",
+          options: [
+            "Kiểm toán viên tự tính toán lại mức lương theo ngày công, các khoản phụ cấp, khấu trừ và số thực lĩnh trên bảng lương của đơn vị.",
+            "Kiểm toán viên tự đi chấm công thay cho tổ trưởng sản xuất.",
+            "Kiểm toán viên thương lượng lại mức lương mới cho nhân viên đơn vị.",
+            "Kiểm toán viên kiểm kê thực tế nguyên vật liệu trong kho."
+          ],
+          correctIndex: 0,
+          explanation: "Tính lại là việc kiểm toán viên kiểm tra độ chính xác về mặt toán học của các phép tính trên bảng lương và bảng trích theo lương."
+        },
+
+        // Chương 5
+        {
+          id: "q5_1", chapter: 5,
+          question: "Ngày 01/10, đơn vị trả trước 120 triệu đồng cho dịch vụ quản lý sử dụng đều trong 12 tháng và đã ghi toàn bộ 120 triệu vào Chi phí quản lý doanh nghiệp. Bỏ qua thuế, bút toán điều chỉnh cuối năm 31/12 là:",
+          options: [
+            "Nợ Chi phí trả trước 90 triệu / Có Chi phí quản lý doanh nghiệp 90 triệu",
+            "Nợ Chi phí quản lý doanh nghiệp 90 triệu / Có Chi phí trả trước 90 triệu",
+            "Nợ Chi phí trả trước 30 triệu / Có Chi phí quản lý doanh nghiệp 30 triệu",
+            "Nợ Tiền gửi ngân hàng 90 triệu / Có Chi phí quản lý doanh nghiệp 90 triệu"
+          ],
+          correctIndex: 0,
+          explanation: "Từ 01/10 đến 31/12 mới sử dụng 3 tháng = 30 triệu đồng. Phần 9 tháng chưa sử dụng (90 triệu đồng) phải điều chỉnh giảm chi phí và ghi tăng Chi phí trả trước."
+        },
+        {
+          id: "q5_2", chapter: 5,
+          question: "Khoản chi phí nào sau đây bị hạch toán SAI nguyên tắc kế toán?",
+          options: [
+            "Ghi tăng nguyên giá Tài sản cố định (vốn hóa) đối với khoản chi sơn sửa văn phòng định kỳ hàng năm.",
+            "Ghi nhận chi phí vận chuyển hàng đi bán vào Chi phí bán hàng (TK 641).",
+            "Phân bổ dần tiền thuê văn phòng trả trước 12 tháng từ TK 242 vào TK 642 theo từng tháng.",
+            "Trích trước chi phí kiểm toán báo cáo tài chính năm nay vào chi phí quản lý doanh nghiệp cuối năm."
+          ],
+          correctIndex: 0,
+          explanation: "Chi phí sơn sửa định kỳ nhằm duy trì trạng thái hoạt động bình thường không làm tăng lợi ích kinh tế tương lai nên không được vốn hóa vào TSCĐ."
+        },
+        {
+          id: "q5_3", chapter: 5,
+          question: "Thủ tục phân tích cơ bản nào hữu hiệu nhất khi bắt đầu kiểm toán Chi phí bán hàng và Chi phí quản lý doanh nghiệp?",
+          options: [
+            "So sánh từng khoản mục chi phí theo tháng và so với năm trước, kết hợp phân tích tỷ trọng chi phí trên doanh thu thuần.",
+            "Gửi thư xác nhận số dư tới tất cả khách hàng mua lẻ.",
+            "Chứng kiến kiểm kê quỹ tiền mặt tại quầy thu ngân.",
+            "Đếm thực tế thành phẩm tồn kho cuối năm."
+          ],
+          correctIndex: 0,
+          explanation: "Phân tích biến động chi phí theo tháng và theo tỷ trọng trên doanh thu giúp nhanh chóng phát hiện các tháng tăng/giảm bất thường hoặc ghi nhận dồn một lần."
+        },
+        {
+          id: "q5_4", chapter: 5,
+          question: "Để xác minh một khoản chi phí quảng cáo hoặc tư vấn quản lý giá trị lớn là có thật và phục vụ hoạt động kinh doanh, kiểm toán viên cần kiểm tra chứng từ nào?",
+          options: [
+            "Hợp đồng dịch vụ, biên bản nghiệm thu bàn giao kết quả thực hiện, hóa đơn hợp pháp và phê duyệt chi tiêu đúng thẩm quyền.",
+            "Chỉ cần xem phiếu thu tiền mặt của khách hàng.",
+            "Chỉ cần xem bảng chấm công của phân xưởng sản xuất.",
+            "Chỉ cần xem thẻ kho nguyên vật liệu chính."
+          ],
+          correctIndex: 0,
+          explanation: "Hóa đơn tài chính đơn lẻ chưa đủ chứng minh dịch vụ đã hoàn thành; cần có hợp đồng, biên bản nghiệm thu và phê duyệt đúng quy chế."
+        },
+        {
+          id: "q5_5", chapter: 5,
+          question: "Việc kế toán hạch toán nhầm chi phí vận chuyển hàng giao cho khách hàng vào Chi phí quản lý doanh nghiệp (TK 642) thay vì Chi phí bán hàng (TK 641) ảnh hưởng đến cơ sở dẫn liệu nào?",
+          options: [
+            "Phân loại (Classification)",
+            "Tính hiện hữu của tiền mặt",
+            "Quyền sở hữu đối với hàng tồn kho",
+            "Tính đầy đủ của vốn chủ sở hữu"
+          ],
+          correctIndex: 0,
+          explanation: "Chi phí vận chuyển hàng bán thuộc TK 641; ghi vào TK 642 là sai phân loại giữa các khoản mục chi phí trên Báo cáo kết quả hoạt động kinh doanh."
+        }
+      ];
+
+      /* =====================================================================
+         4. BÀI TẬP TỰ LUẬN CÓ SỐ LIỆU (5 BÀI — 1 BÀI MỖI CHƯƠNG)
+         ===================================================================== */
+      const ESSAY_CASES = [
+        {
+          chapter: 1,
+          title: "Bài tập Chương 1: Đánh giá trọng yếu và xác định dạng ý kiến kiểm toán",
+          cloTag: "Chuẩn đầu ra: G1.3, G2.1",
+          prompt: `
+            <p><strong>Dữ kiện tình huống (tự luyện):</strong></p>
+            <p>Bạn là kiểm toán viên chính thực hiện kiểm toán Báo cáo tài chính cho năm tài chính kết thúc ngày 31/12/202X của Công ty Cổ phần Minh An. Mức trọng yếu tổng thể được xác định cho toàn bộ BCTC là <strong>300 triệu đồng</strong>.</p>
+            <p>Qua kiểm tra chi tiết khoản mục Hàng tồn kho, nhóm kiểm toán đã thu thập đầy đủ bằng chứng thích hợp chứng minh rằng đơn vị đã ghi nhận nhầm một lô hàng nhận giữ hộ trị giá <strong>400 triệu đồng</strong> vào Hàng tồn kho và Phải trả người bán của công ty. Sai sót này chỉ ảnh hưởng đến chỉ tiêu Hàng tồn kho và Nợ phải trả trên Bảng cân đối kế toán, không làm sai lệch các chỉ tiêu khác trên BCTC.</p>
+            <p>Ban Giám đốc Công ty Minh An từ chối điều chỉnh sai sót trên với lý do sẽ xử lý vào đầu năm sau.</p>
+            <p><strong>Yêu cầu:</strong></p>
+            <ol>
+              <li>Xác định bản chất vấn đề phát sinh (sai sót đã xác định hay thiếu bằng chứng) và đánh giá mức độ trọng yếu, tính lan tỏa của sai sót.</li>
+              <li>Nêu dạng ý kiến kiểm toán phù hợp mà kiểm toán viên phải phát hành và giải thích rõ căn cứ.</li>
+              <li>Cho biết sai sót trên đang làm tăng/giảm những chỉ tiêu nào trên Bảng cân đối kế toán với số tiền bao nhiêu?</li>
+            </ol>
+          `,
+          hint: `
+            <ul>
+              <li>So sánh giá trị sai sót (400 triệu đồng) với mức trọng yếu tổng thể (300 triệu đồng).</li>
+              <li>Xét xem kiểm toán viên đã có đủ bằng chứng chưa? Sai sót chỉ khu trú ở 2 chỉ tiêu hay làm sai lệch toàn bộ BCTC?</li>
+              <li>Nhớ nguyên tắc: Hàng nhận giữ hộ không thuộc quyền sở hữu của doanh nghiệp nên không ghi nhận trên Bảng cân đối kế toán.</li>
+            </ul>
+          `,
+          solution: `
+            <p><strong>Bước 1 — Đánh giá bản chất, trọng yếu và tính lan tỏa:</strong></p>
+            <ul>
+              <li><strong>Bản chất:</strong> Đây là <em>sai sót đã xác định</em> (kiểm toán viên đã thu thập đầy đủ bằng chứng thích hợp chứng minh lô hàng 400 triệu đồng là hàng nhận giữ hộ).</li>
+              <li><strong>Tính trọng yếu:</strong> Giá trị sai sót là 400 triệu đồng &gt; mức trọng yếu tổng thể 300 triệu đồng → Sai sót ở mức <strong>trọng yếu</strong>.</li>
+              <li><strong>Tính lan tỏa:</strong> Sai sót chỉ ảnh hưởng cục bộ đến 2 chỉ tiêu trên Bảng cân đối kế toán (Hàng tồn kho và Phải trả người bán), không ảnh hưởng đến Báo cáo kết quả hoạt động kinh doanh hay toàn bộ BCTC → <strong>Không lan tỏa</strong>.</li>
+            </ul>
+            <p><strong>Bước 2 — Dạng ý kiến kiểm toán và giải thích:</strong></p>
+            <ul>
+              <li>Kiểm toán viên phải phát hành <strong>Ý kiến kiểm toán ngoại trừ</strong>.</li>
+              <li><em>Giải thích:</em> Theo chuẩn mực về ý kiến kiểm toán không phải chấp nhận toàn phần, khi đã thu thập đủ bằng chứng cho thấy BCTC có sai sót trọng yếu nhưng không lan tỏa và đơn vị từ chối điều chỉnh, kiểm toán viên phải đưa ra ý kiến ngoại trừ (nêu rõ nội dung và ảnh hưởng của sai sót trong đoạn Cơ sở của ý kiến ngoại trừ).</li>
+            </ul>
+            <p><strong>Bước 3 — Ảnh hưởng lên Bảng cân đối kế toán (trước điều chỉnh):</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Báo cáo / Chỉ tiêu</th><th>Ảnh hưởng trước điều chỉnh</th><th>Số tiền</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BCĐKT — Hàng tồn kho (Tài sản ngắn hạn)</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>400 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Phải trả người bán ngắn hạn (Nợ phải trả)</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>400 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Lợi nhuận sau thuế</td><td>Không bị ảnh hưởng</td><td>0 đồng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rubric: [
+            { points: 3, text: "Xác định đúng đây là sai sót đã xác định (đã đủ bằng chứng) và so sánh 400 triệu > 300 triệu để kết luận là trọng yếu (3 điểm)." },
+            { points: 2, text: "Phân tích hợp lý rằng sai sót chỉ ảnh hưởng 2 chỉ tiêu trên BCĐKT nên không lan tỏa (2 điểm)." },
+            { points: 3, text: "Kết luận chính xác dạng ý kiến kiểm toán là Ý kiến ngoại trừ và giải thích đúng căn cứ (3 điểm)." },
+            { points: 2, text: "Nêu đúng ảnh hưởng: Hàng tồn kho ghi cao 400 triệu và Phải trả người bán ghi cao 400 triệu (2 điểm)." }
+          ]
+        },
+        {
+          chapter: 2,
+          title: "Bài tập Chương 2: Kiểm tra đúng kỳ (Cut-off) doanh thu bán hàng",
+          cloTag: "Chuẩn đầu ra: G2.1, G2.2, G2.3",
+          prompt: `
+            <p><strong>Dữ kiện tình huống (tự luyện):</strong></p>
+            <p>Khi thực hiện thủ tục kiểm tra tính đúng kỳ (cut-off) đối với doanh thu bán hàng cho năm tài chính kết thúc ngày 31/12/202X của Công ty Thành Đạt, kiểm toán viên phát hiện một nghiệp vụ bán hàng ghi sổ ngày <strong>29/12/202X</strong> với doanh thu <strong>120 triệu đồng</strong> và giá vốn hàng bán <strong>72 triệu đồng</strong> (khách hàng mua chịu chưa thanh toán).</p>
+            <p>Đối chiếu với chứng từ kho và vận chuyển cho thấy: lô hàng trên chỉ được xuất kho và bàn giao cho khách hàng vào ngày <strong>03/01/202X+1</strong> (theo điều kiện giao hàng tại kho người mua, tại ngày 31/12 hàng vẫn nằm trong kho của Công ty Thành Đạt). <strong>Giả định bỏ qua ảnh hưởng của các loại thuế.</strong></p>
+            <p><strong>Yêu cầu:</strong></p>
+            <ol>
+              <li>Xác định sai sót và cơ sở dẫn liệu bị vi phạm.</li>
+              <li>Đề xuất bút toán điều chỉnh trên BCTC năm 202X (nêu rõ tên tài khoản và số tiền Nợ/Có).</li>
+              <li>Phân tích ảnh hưởng tăng/giảm của sai sót này lên từng khoản mục của Bảng cân đối kế toán và Báo cáo kết quả hoạt động kinh doanh năm 202X (nếu chưa điều chỉnh).</li>
+            </ol>
+          `,
+          hint: `
+            <ul>
+              <li>Kiểm tra điều kiện ghi nhận doanh thu: tại ngày 31/12 quyền sở hữu và rủi ro đã chuyển giao cho người mua chưa?</li>
+              <li>Khi hủy bỏ một nghiệp vụ bán chịu ghi nhận sai kỳ, cần ghi giảm đồng thời cả doanh thu – phải thu và hoàn nhập giá vốn – hàng tồn kho.</li>
+              <li>Lợi nhuận trước thuế = Doanh thu − Giá vốn = 120 − 72 = 48 triệu đồng.</li>
+            </ul>
+          `,
+          solution: `
+            <p><strong>Bước 1 — Xác định sai sót và cơ sở dẫn liệu:</strong></p>
+            <ul>
+              <li>Đến ngày 03/01/202X+1 hàng mới xuất kho giao cho người mua nên tại ngày 31/12/202X chưa chuyển giao quyền sở hữu và rủi ro. Doanh nghiệp ghi nhận doanh thu và giá vốn vào năm 202X là sai kỳ kế toán.</li>
+              <li>Cơ sở dẫn liệu bị vi phạm: <strong>Tính đúng kỳ (Cut-off)</strong> và <strong>Tính phát sinh</strong> của doanh thu, giá vốn trong năm 202X.</li>
+            </ul>
+            <p><strong>Bước 2 — Bút toán điều chỉnh trên BCTC năm 202X (bỏ qua thuế):</strong></p>
+            <ul>
+              <li>Điều chỉnh giảm doanh thu bán chịu:<br>
+                <strong>Nợ Doanh thu bán hàng và cung cấp dịch vụ (TK 511): 120 triệu đồng</strong><br>
+                <strong>Có Phải thu của khách hàng (TK 131): 120 triệu đồng</strong></li>
+              <li>Điều chỉnh hoàn nhập giá vốn và hàng tồn kho:<br>
+                <strong>Nợ Hàng tồn kho (TK 156): 72 triệu đồng</strong><br>
+                <strong>Có Giá vốn hàng bán (TK 632): 72 triệu đồng</strong></li>
+            </ul>
+            <p><strong>Bước 3 — Ảnh hưởng của sai sót (khi chưa điều chỉnh) lên BCTC năm 202X:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Báo cáo / Chỉ tiêu</th><th>Ảnh hưởng trước điều chỉnh</th><th>Số tiền</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BCKQKD — Doanh thu bán hàng và cung cấp dịch vụ</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>120 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Giá vốn hàng bán</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>72 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Lợi nhuận gộp &amp; Lợi nhuận trước thuế</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>48 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Phải thu ngắn hạn của khách hàng</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>120 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Hàng tồn kho</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>72 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Lợi nhuận sau thuế chưa phân phối (bỏ qua thuế)</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>48 triệu đồng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rubric: [
+            { points: 2, text: "Xác định đúng sai sót ghi nhận doanh thu sớm và cơ sở dẫn liệu Tính đúng kỳ / Phát sinh (2 điểm)." },
+            { points: 4, text: "Lập đúng 2 bút toán điều chỉnh: Nợ Doanh thu / Có Phải thu 120 triệu và Nợ Hàng tồn kho / Có Giá vốn 72 triệu (4 điểm)." },
+            { points: 4, text: "Trình bày chính xác ảnh hưởng tăng/giảm: Doanh thu cao 120tr, Giá vốn cao 72tr, Lợi nhuận trước thuế cao 48tr, Phải thu cao 120tr, HTK thấp 72tr (4 điểm)." }
+          ]
+        },
+        {
+          chapter: 3,
+          title: "Bài tập Chương 3: Kiểm tra hàng về cuối kỳ chưa có hóa đơn",
+          cloTag: "Chuẩn đầu ra: G2.1, G2.2, G2.3",
+          prompt: `
+            <p><strong>Dữ kiện tình huống (tự luyện):</strong></p>
+            <p>Trong quá trình kiểm toán khoản mục Hàng tồn kho và Phải trả người bán năm 202X tại Công ty Thương mại Hải Âu, kiểm toán viên rà soát tập hồ sơ các phiếu nhập kho cuối tháng 12 chưa đối chiếu được với hóa đơn mua hàng.</p>
+            <p>Kết quả phát hiện một lô hàng hóa trị giá <strong>90 triệu đồng</strong> đã được Công ty Hải Âu nhận bàn giao, chuyển quyền sở hữu và nhập kho vào ngày <strong>28/12/202X</strong>. Tại ngày kiểm kê 31/12/202X, lô hàng này vẫn còn nguyên trong kho. Tuy nhiên, do nhà cung cấp gửi hóa đơn vào ngày 04/01/202X+1 nên kế toán chưa ghi nhận bất kỳ bút toán nào trong năm 202X. <strong>Giả định bỏ qua thuế.</strong></p>
+            <p><strong>Yêu cầu:</strong></p>
+            <ol>
+              <li>Giải thích sai sót của kế toán và nêu cơ sở dẫn liệu bị ảnh hưởng.</li>
+              <li>Lập bút toán điều chỉnh cần thiết tại ngày 31/12/202X (nêu rõ tài khoản Nợ/Có và số tiền).</li>
+              <li>Cho biết nếu không điều chỉnh thì các chỉ tiêu nào trên Bảng cân đối kế toán và Báo cáo kết quả hoạt động kinh doanh năm 202X bị ảnh hưởng, tăng hay giảm bao nhiêu?</li>
+            </ol>
+          `,
+          hint: `
+            <ul>
+              <li>Hàng đã nhận bàn giao và nhập kho ngày 28/12 nên quyền sở hữu đã thuộc về doanh nghiệp trước ngày khóa sổ.</li>
+              <li>Lô hàng này chưa bán ra (vẫn còn trong kho tại 31/12) nên có ảnh hưởng đến Giá vốn hàng bán trong năm 202X không?</li>
+            </ul>
+          `,
+          solution: `
+            <p><strong>Bước 1 — Xác định sai sót và cơ sở dẫn liệu:</strong></p>
+            <ul>
+              <li>Hàng hóa đã được giao nhận, thuộc quyền sở hữu của Công ty Hải Âu và nhập kho ngày 28/12/202X. Việc chờ đến khi nhận hóa đơn mới ghi sổ làm bỏ sót tài sản và nghĩa vụ nợ phải trả tại ngày khóa sổ.</li>
+              <li>Cơ sở dẫn liệu bị vi phạm: <strong>Tính đầy đủ (Completeness)</strong> của Hàng tồn kho và Phải trả người bán.</li>
+            </ul>
+            <p><strong>Bước 2 — Bút toán điều chỉnh tại ngày 31/12/202X (bỏ qua thuế):</strong></p>
+            <ul>
+              <li>Ghi nhận bổ sung hàng tồn kho và nợ phải trả theo giá trị lô hàng:<br>
+                <strong>Nợ Hàng tồn kho (TK 156): 90 triệu đồng</strong><br>
+                <strong>Có Phải trả cho người bán (TK 331): 90 triệu đồng</strong></li>
+            </ul>
+            <p><strong>Bước 3 — Ảnh hưởng của sai sót (khi chưa điều chỉnh) lên BCTC năm 202X:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Báo cáo / Chỉ tiêu</th><th>Ảnh hưởng trước điều chỉnh</th><th>Số tiền</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BCĐKT — Hàng tồn kho (Tài sản ngắn hạn)</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Phải trả cho người bán ngắn hạn</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Giá vốn hàng bán &amp; Lợi nhuận (hàng chưa bán)</td><td>Không bị ảnh hưởng</td><td>0 đồng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rubric: [
+            { points: 3, text: "Giải thích đúng nguyên tắc ghi nhận khi chuyển giao quyền sở hữu/nhập kho và nêu cơ sở dẫn liệu Tính đầy đủ (3 điểm)." },
+            { points: 4, text: "Lập đúng bút toán: Nợ Hàng tồn kho 90 triệu / Có Phải trả người bán 90 triệu (4 điểm)." },
+            { points: 3, text: "Nêu đúng ảnh hưởng: HTK thấp 90tr, Phải trả người bán thấp 90tr, và BCKQKD không bị ảnh hưởng do hàng chưa bán (3 điểm)." }
+          ]
+        },
+        {
+          chapter: 4,
+          title: "Bài tập Chương 4: Kiểm toán nghĩa vụ tiền lương cuối kỳ",
+          cloTag: "Chuẩn đầu ra: G2.1, G2.2, G2.3",
+          prompt: `
+            <p><strong>Dữ kiện tình huống (tự luyện):</strong></p>
+            <p>Khi kiểm toán khoản mục Phải trả người lao động (TK 334) tại Công ty Cổ phần Nam Việt cho năm tài chính kết thúc ngày 31/12/202X, kiểm toán viên kiểm tra các chứng từ chi tiền gửi ngân hàng trong đầu tháng 01/202X+1.</p>
+            <p>Kiểm toán viên phát hiện ủy nhiệm chi ngày 05/01/202X+1 thanh toán tiền lương tháng 12/202X cho bộ phận văn phòng quản lý doanh nghiệp với số tiền <strong>65 triệu đồng</strong>. Kiểm tra sổ chi tiết TK 334 và TK 642 năm 202X cho thấy kế toán chưa hạch toán khoản lương tháng 12 này vào sổ sách năm 202X vì cho rằng đến tháng 1 mới chi tiền. <strong>Giả sử không xét các khoản trích theo lương và khấu trừ thuế TNCN.</strong></p>
+            <p><strong>Yêu cầu:</strong></p>
+            <ol>
+              <li>Xác định sai sót và cơ sở dẫn liệu bị vi phạm.</li>
+              <li>Đề xuất bút toán điều chỉnh trên BCTC năm 202X (nêu rõ tài khoản Nợ/Có và số tiền).</li>
+              <li>Phân tích ảnh hưởng tăng/giảm của sai sót này lên Bảng cân đối kế toán và Báo cáo kết quả hoạt động kinh doanh năm 202X (trước điều chỉnh).</li>
+            </ol>
+          `,
+          hint: `
+            <ul>
+              <li>Theo nguyên tắc cơ sở dồn tích, chi phí tiền lương tháng 12 phải được ghi nhận vào kỳ kế toán tháng 12 khi người lao động đã thực hiện công việc.</li>
+              <li>Bộ phận văn phòng quản lý doanh nghiệp thuộc tài khoản chi phí nào?</li>
+            </ul>
+          `,
+          solution: `
+            <p><strong>Bước 1 — Xác định sai sót và cơ sở dẫn liệu:</strong></p>
+            <ul>
+              <li>Người lao động bộ phận quản lý đã làm việc trong tháng 12/202X nên chi phí lương và nghĩa vụ phải trả phát sinh trong năm 202X. Việc kế toán đợi đến khi chi tiền tháng 1 mới ghi sổ là vi phạm nguyên tắc cơ sở dồn tích.</li>
+              <li>Cơ sở dẫn liệu bị vi phạm: <strong>Tính đầy đủ (Completeness)</strong> của Phải trả người lao động và <strong>Tính đúng kỳ</strong> của Chi phí quản lý doanh nghiệp.</li>
+            </ul>
+            <p><strong>Bước 2 — Bút toán điều chỉnh trên BCTC năm 202X (không xét các khoản trích/khấu trừ):</strong></p>
+            <ul>
+              <li>Ghi nhận chi phí lương tháng 12 và nghĩa vụ phải trả cuối năm:<br>
+                <strong>Nợ Chi phí quản lý doanh nghiệp (TK 642): 65 triệu đồng</strong><br>
+                <strong>Có Phải trả người lao động (TK 334): 65 triệu đồng</strong></li>
+            </ul>
+            <p><strong>Bước 3 — Ảnh hưởng của sai sót (khi chưa điều chỉnh) lên BCTC năm 202X:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Báo cáo / Chỉ tiêu</th><th>Ảnh hưởng trước điều chỉnh</th><th>Số tiền</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BCKQKD — Chi phí quản lý doanh nghiệp</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>65 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Lợi nhuận thuần &amp; Lợi nhuận trước thuế</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>65 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Phải trả người lao động (Nợ phải trả ngắn hạn)</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>65 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Lợi nhuận sau thuế chưa phân phối (bỏ qua thuế)</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>65 triệu đồng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rubric: [
+            { points: 3, text: "Nêu đúng vi phạm nguyên tắc dồn tích và cơ sở dẫn liệu Tính đầy đủ / Đúng kỳ (3 điểm)." },
+            { points: 4, text: "Lập đúng bút toán: Nợ Chi phí quản lý doanh nghiệp 65 triệu / Có Phải trả người lao động 65 triệu (4 điểm)." },
+            { points: 3, text: "Nêu đúng ảnh hưởng: Chi phí QLDN thấp 65tr, Lợi nhuận trước thuế cao 65tr, Phải trả NLĐ thấp 65tr (3 điểm)." }
+          ]
+        },
+        {
+          chapter: 5,
+          title: "Bài tập Chương 5: Kiểm tra phân bổ chi phí trả trước quản lý doanh nghiệp",
+          cloTag: "Chuẩn đầu ra: G2.1, G2.2, G2.3",
+          prompt: `
+            <p><strong>Dữ kiện tình huống (tự luyện):</strong></p>
+            <p>Khi kiểm toán khoản mục Chi phí quản lý doanh nghiệp (TK 642) năm tài chính 202X tại Công ty Dịch vụ Phú Gia, kiểm toán viên nhận thấy chi phí tháng 10/202X tăng đột biến.</p>
+            <p>Kiểm tra chứng từ phát hiện: ngày <strong>01/10/202X</strong>, công ty đã thanh toán <strong>120 triệu đồng</strong> tiền phí dịch vụ bảo trì và hỗ trợ phần mềm quản lý doanh nghiệp sử dụng đều trong thời hạn <strong>12 tháng</strong> (từ ngày 01/10/202X đến hết ngày 30/09/202X+1). Khoản chi này đủ điều kiện ghi nhận là chi phí trả trước nhưng kế toán đã hạch toán toàn bộ 120 triệu đồng vào Chi phí quản lý doanh nghiệp ngay tại thời điểm chi tiền. <strong>Giả định bỏ qua thuế.</strong></p>
+            <p><strong>Yêu cầu:</strong></p>
+            <ol>
+              <li>Tính số chi phí hợp lý được ghi nhận cho năm 202X và phần chi phí trả trước còn lại tại ngày 31/12/202X.</li>
+              <li>Đề xuất bút toán điều chỉnh trên BCTC năm 202X (nêu rõ tài khoản Nợ/Có và số tiền).</li>
+              <li>Phân tích ảnh hưởng tăng/giảm của sai sót này lên Bảng cân đối kế toán và Báo cáo kết quả hoạt động kinh doanh năm 202X (trước điều chỉnh).</li>
+            </ol>
+          `,
+          hint: `
+            <ul>
+              <li>Tính mức phân bổ mỗi tháng: 120 triệu / 12 tháng = 10 triệu đồng/tháng.</li>
+              <li>Từ 01/10/202X đến 31/12/202X là 3 tháng (tháng 10, 11, 12). Phần còn lại sang năm sau là 9 tháng.</li>
+            </ul>
+          `,
+          solution: `
+            <p><strong>Bước 1 — Tính toán phân bổ chi phí trả trước:</strong></p>
+            <ul>
+              <li>Mức chi phí dịch vụ bình quân mỗi tháng: 120 triệu đồng / 12 tháng = <strong>10 triệu đồng/tháng</strong>.</li>
+              <li>Thời gian sử dụng dịch vụ trong năm 202X (từ 01/10/202X đến 31/12/202X) là <strong>3 tháng</strong> → Chi phí quản lý doanh nghiệp hợp lý của năm 202X = 10 × 3 = <strong>30 triệu đồng</strong>.</li>
+              <li>Thời gian chưa sử dụng tại ngày 31/12/202X (từ 01/01/202X+1 đến 30/09/202X+1) là <strong>9 tháng</strong> → Số dư Chi phí trả trước cuối năm = 10 × 9 = <strong>90 triệu đồng</strong>.</li>
+              <li>Do kế toán đã ghi nhận 120 triệu đồng vào chi phí nên Chi phí quản lý doanh nghiệp đang bị ghi thừa <strong>90 triệu đồng</strong>.</li>
+            </ul>
+            <p><strong>Bước 2 — Bút toán điều chỉnh trên BCTC năm 202X (bỏ qua thuế):</strong></p>
+            <ul>
+              <li>Chuyển phần chi phí chưa sử dụng sang Chi phí trả trước:<br>
+                <strong>Nợ Chi phí trả trước (TK 242): 90 triệu đồng</strong><br>
+                <strong>Có Chi phí quản lý doanh nghiệp (TK 642): 90 triệu đồng</strong></li>
+            </ul>
+            <p><strong>Bước 3 — Ảnh hưởng của sai sót (khi chưa điều chỉnh) lên BCTC năm 202X:</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Báo cáo / Chỉ tiêu</th><th>Ảnh hưởng trước điều chỉnh</th><th>Số tiền</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BCKQKD — Chi phí quản lý doanh nghiệp</td><td>Đang ghi <strong>Cao hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                  <tr><td>BCKQKD — Lợi nhuận thuần &amp; Lợi nhuận trước thuế</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Chi phí trả trước ngắn hạn (Tài sản ngắn hạn)</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                  <tr><td>BCĐKT — Lợi nhuận sau thuế chưa phân phối (bỏ qua thuế)</td><td>Đang ghi <strong>Thấp hơn</strong> thực tế</td><td>90 triệu đồng</td></tr>
+                </tbody>
+              </table>
+            </div>
+          `,
+          rubric: [
+            { points: 3, text: "Tính đúng chi phí năm 202X là 30 triệu (3 tháng) và phần trả trước chưa dùng là 90 triệu (9 tháng) (3 điểm)." },
+            { points: 4, text: "Lập đúng bút toán: Nợ Chi phí trả trước 90 triệu / Có Chi phí quản lý doanh nghiệp 90 triệu (4 điểm)." },
+            { points: 3, text: "Nêu đúng ảnh hưởng: Chi phí QLDN cao 90tr, Lợi nhuận trước thuế thấp 90tr, Chi phí trả trước thấp 90tr (3 điểm)." }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         4B. NGÂN HÀNG ĐÚNG / SAI CÓ GIẢI THÍCH (20 CÂU — 4 CÂU MỖI CHƯƠNG)
+         ===================================================================== */
+      const TRUE_FALSE_BANK = [
+        // Chương 1
+        { id: "tf1_1", chapter: 1, clo: "G1.1", statement: "Kiểm toán tài chính mang lại sự đảm bảo tuyệt đối rằng báo cáo tài chính không còn bất kỳ sai sót nhỏ nào.", answer: false, explanation: "Sai. Kiểm toán chỉ mang lại sự đảm bảo hợp lý (mức cao nhưng không tuyệt đối) do các hạn chế vốn có như phương pháp chọn mẫu, hạn chế của kiểm soát nội bộ và bằng chứng mang tính thuyết phục." },
+        { id: "tf1_2", chapter: 1, clo: "G1.1", statement: "Trách nhiệm lập và trình bày báo cáo tài chính trung thực, hợp lý thuộc về Ban Giám đốc đơn vị được kiểm toán, không phải kiểm toán viên.", answer: true, explanation: "Đúng. Ban Giám đốc chịu trách nhiệm lập BCTC và duy trì kiểm soát nội bộ; kiểm toán viên độc lập chịu trách nhiệm thu thập bằng chứng để đưa ra ý kiến về BCTC." },
+        { id: "tf1_3", chapter: 1, clo: "G1.3", statement: "Khi không thể thu thập đầy đủ bằng chứng thích hợp (thiếu bằng chứng) và ảnh hưởng có thể trọng yếu nhưng KHÔNG lan tỏa, kiểm toán viên phải phát hành ý kiến từ chối đưa ra ý kiến.", answer: false, explanation: "Sai. Trường hợp thiếu bằng chứng trọng yếu nhưng KHÔNG lan tỏa → phát hành Ý kiến ngoại trừ. Từ chối đưa ra ý kiến chỉ áp dụng khi ảnh hưởng có thể vừa trọng yếu VỪA lan tỏa." },
+        { id: "tf1_4", chapter: 1, clo: "G1.3", statement: "Sự khác biệt cốt lõi giữa Ý kiến trái ngược và Từ chối đưa ra ý kiến nằm ở việc kiểm toán viên đã có đủ bằng chứng về sai sót lan tỏa hay đang bị thiếu bằng chứng lan tỏa.", answer: true, explanation: "Đúng. Cả hai đều gắn với mức độ trọng yếu và lan tỏa; Ý kiến trái ngược dùng khi ĐÃ CÓ đủ bằng chứng về sai sót, còn Từ chối đưa ra ý kiến dùng khi THIẾU bằng chứng (giới hạn phạm vi)." },
+
+        // Chương 2
+        { id: "tf2_1", chapter: 2, clo: "G2.2", statement: "Để kiểm tra cơ sở dẫn liệu Tính phát sinh (chống ghi nhận khống doanh thu), kiểm toán viên chọn mẫu từ phiếu xuất kho lần xuôi lên sổ doanh thu.", answer: false, explanation: "Sai. Lần xuôi từ phiếu xuất kho lên sổ kiểm tra Tính đầy đủ (chống bỏ sót). Để kiểm tra Tính phát sinh phải lần ngược từ sổ doanh thu về hóa đơn, phiếu xuất kho và biên bản giao nhận." },
+        { id: "tf2_2", chapter: 2, clo: "G2.1", statement: "Doanh nghiệp xuất hóa đơn ngày 29/12 nhưng đến ngày 03/01 năm sau mới giao hàng và chuyển giao rủi ro, thì việc ghi doanh thu vào năm nay vi phạm cơ sở dẫn liệu Tính đúng kỳ.", answer: true, explanation: "Đúng. Chưa chuyển giao quyền sở hữu và rủi ro tại ngày 31/12 thì chưa đủ điều kiện ghi nhận doanh thu của năm hiện hành." },
+        { id: "tf2_3", chapter: 2, clo: "G2.2", statement: "Gửi thư xác nhận nợ phải thu trực tiếp tới khách hàng vừa chứng minh tính hiện hữu vừa đủ để khẳng định 100% khả năng thu hồi của khoản nợ.", answer: false, explanation: "Sai. Thư xác nhận chứng minh tốt tính hiện hữu và quyền sở hữu, nhưng để đánh giá khả năng thu hồi (dự phòng phải thu khó đòi) kiểm toán viên còn phải phân tích bảng tuổi nợ và kiểm tra thu tiền sau kỳ." },
+        { id: "tf2_4", chapter: 2, clo: "G2.2", statement: "Khoản tiền khách hàng nộp vào ngân hàng chiều 31/12 nhưng ngân hàng ghi Có ngày 02/01 năm sau là chênh lệch thời điểm hợp lý trên Bảng chỉnh hợp tiền gửi ngân hàng.", answer: true, explanation: "Đúng. Đây là khoản tiền đang chuyển do chênh lệch thời điểm hạch toán giữa đơn vị và ngân hàng." },
+
+        // Chương 3
+        { id: "tf3_1", chapter: 3, clo: "G2.2", statement: "Khi chứng kiến kiểm kê hàng tồn kho hai chiều, chiều từ hàng thực tế trong kho đối chiếu ngược lên bảng tổng hợp tồn kho nhằm kiểm tra cơ sở dẫn liệu Tính đầy đủ.", answer: true, explanation: "Đúng. Đi từ thực tế lên sổ đảm bảo mọi lô hàng hiện có trong kho đều đã được ghi nhận đầy đủ trên sổ sách." },
+        { id: "tf3_2", chapter: 3, clo: "G2.1", statement: "Nếu giá trị thuần có thể thực hiện được (NRV) thấp hơn giá gốc hàng tồn kho, doanh nghiệp vẫn giữ nguyên giá trị hàng tồn kho trên BCTC mà không cần trích lập dự phòng.", answer: false, explanation: "Sai. Theo nguyên tắc thận trọng, khi NRV < Giá gốc, doanh nghiệp phải trích lập dự phòng giảm giá hàng tồn kho để trình bày HTK theo giá trị thấp hơn." },
+        { id: "tf3_3", chapter: 3, clo: "G2.2", statement: "Rà soát các khoản chi trả tiền trong tháng 1 năm sau và các phiếu nhập kho cuối tháng 12 chưa có hóa đơn là thủ tục hữu hiệu để phát hiện nợ phải trả người bán chưa ghi nhận.", answer: true, explanation: "Đúng. Thủ tục này giúp phát hiện các hàng hóa/dịch vụ đã nhận trước 31/12 nhưng kế toán bỏ sót chưa ghi nhận công nợ cuối năm." },
+        { id: "tf3_4", chapter: 3, clo: "G2.3", statement: "Hàng trị giá 90 triệu đồng đã nhập kho ngày 28/12 và còn trong kho tại ngày khóa sổ, hóa đơn đến vào đầu tháng 1 năm sau thì cuối năm chỉ cần thuyết minh mà không cần ghi tăng hàng và nợ.", answer: false, explanation: "Sai. Do quyền sở hữu đã chuyển giao trước 31/12, kế toán phải hạch toán Nợ Hàng tồn kho 90 triệu / Có Phải trả người bán 90 triệu tại ngày khóa sổ." },
+
+        // Chương 4
+        { id: "tf4_1", chapter: 4, clo: "G1.2", statement: "Trong kiểm soát nội bộ chu trình tiền lương, việc tách biệt giữa chức năng chấm công, tính lương và chi trả lương giúp ngăn ngừa gian lận nhân viên khống.", answer: true, explanation: "Đúng. Phân tách nhiệm vụ hạn chế khả năng một cá nhân tự thêm tên khống, tự tính lương và chiếm đoạt tiền." },
+        { id: "tf4_2", chapter: 4, clo: "G2.2", statement: "Thủ tục tính lại (recalculation) bảng thanh toán lương có thể thay thế hoàn toàn việc đối chiếu hồ sơ nhân sự và bảng chấm công.", answer: false, explanation: "Sai. Tính lại chỉ kiểm tra độ chính xác toán học; muốn xác minh nhân viên có thật và có làm việc thực tế thì phải đối chiếu với hồ sơ nhân sự và bảng chấm công." },
+        { id: "tf4_3", chapter: 4, clo: "G2.1", statement: "Tiền lương tháng 12 của nhân viên quản lý đã làm việc đủ tháng nhưng đến ngày 05/01 năm sau mới chi trả thì phải được ghi nhận vào chi phí và nợ phải trả NLĐ tại 31/12.", answer: true, explanation: "Đúng. Theo cơ sở dồn tích, chi phí lương tháng 12 thuộc kỳ kế toán năm nay và tạo thành nghĩa vụ phải trả người lao động cuối năm." },
+        { id: "tf4_4", chapter: 4, clo: "G2.1", statement: "Khoản tiền khách hàng đặt cọc thuê mặt bằng dài hạn 3 năm có thể trình bày tùy ý vào chỉ tiêu Phải trả ngắn hạn khác trên Bảng cân đối kế toán.", answer: false, explanation: "Sai. Đây là sai phạm cơ sở dẫn liệu Phân loại; khoản nhận ký quỹ/đặt cọc có thời hạn trên 12 tháng phải trình bày ở Phải trả dài hạn khác." },
+
+        // Chương 5
+        { id: "tf5_1", chapter: 5, clo: "G2.1", statement: "Chi phí vận chuyển hàng bán giao cho khách hàng nếu hạch toán nhầm vào Chi phí quản lý doanh nghiệp (TK 642) là sai phạm về cơ sở dẫn liệu Phân loại.", answer: true, explanation: "Đúng. Chi phí vận chuyển hàng bán thuộc Chi phí bán hàng (TK 641); ghi vào TK 642 làm sai phân loại chi phí giữa hai bộ phận." },
+        { id: "tf5_2", chapter: 5, clo: "G2.1", statement: "Khoản trả trước 120 triệu đồng dịch vụ quản lý dùng đều 12 tháng từ 01/10 được hạch toán toàn bộ vào chi phí tháng 10 mà không cần điều chỉnh cuối năm.", answer: false, explanation: "Sai. Trong năm mới sử dụng 3 tháng (30 triệu), phần 9 tháng chưa sử dụng (90 triệu) phải chuyển sang Chi phí trả trước (TK 242)." },
+        { id: "tf5_3", chapter: 5, clo: "G2.1", statement: "Ghi tăng nguyên giá tài sản cố định (vốn hóa) đối với khoản chi sơn sửa văn phòng định kỳ nhằm mục đích duy trì hoạt động bình thường là sai nguyên tắc kế toán.", answer: true, explanation: "Đúng. Chi phí sửa chữa bảo dưỡng định kỳ không làm tăng lợi ích kinh tế tương lai nên phải ghi nhận ngay vào chi phí thời kỳ, không được vốn hóa." },
+        { id: "tf5_4", chapter: 5, clo: "G2.2", statement: "Đối với một khoản chi phí dịch vụ tư vấn quản lý giá trị lớn, chỉ cần có hóa đơn GTGT là đủ bằng chứng chứng minh dịch vụ đã phát sinh và hợp lý.", answer: false, explanation: "Sai. Hóa đơn GTGT đơn lẻ chưa đủ; cần kiểm tra thêm hợp đồng, biên bản nghiệm thu bàn giao kết quả công việc và phê duyệt chi tiêu đúng thẩm quyền." }
+      ];
+
+      /* =====================================================================
+         5. QUẢN LÝ TRẠNG THÁI, TÀI KHOẢN SINH VIÊN & LƯU TRỮ AN TOÀN
+         ===================================================================== */
+      const PROFILES_KEY = "sotay_kttc_profiles_v1";
+      const CURRENT_USER_KEY = "sotay_kttc_current_mssv_v1";
+      const STORAGE_PREFIX = "sotay_kttc_user_";
+
+      function createEmptyState() {
+        return {
+          completedChapters: [],
+          bestQuiz: null,
+          drafts: {},
+          rubricChecks: {},
+          tfAnswers: {},
+          aiConfig: { useApi: false, apiKey: "" }
+        };
+      }
+
+      let memoryFallbackStore = {};
+      let memoryProfiles = {};
+      let currentUser = null;
+      let isStorageAvailable = false;
+
+      function detectStorage() {
+        try {
+          const testKey = "__kttc_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          isStorageAvailable = true;
+        } catch (e) {
+          isStorageAvailable = false;
+        }
+      }
+
+      function getSavedProfiles() {
+        if (!isStorageAvailable) return memoryProfiles;
+        try {
+          const raw = window.localStorage.getItem(PROFILES_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return memoryProfiles;
+        }
+      }
+
+      function saveProfilesMap(map) {
+        memoryProfiles = map;
+        if (!isStorageAvailable) return;
+        try {
+          window.localStorage.setItem(PROFILES_KEY, JSON.stringify(map));
+        } catch (e) {}
+      }
+
+      function getUserStorageKey(mssv) {
+        return STORAGE_PREFIX + String(mssv || "guest").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "_");
+      }
+
+      function loadUserState(mssv) {
+        const key = getUserStorageKey(mssv);
+        if (!isStorageAvailable) {
+          return memoryFallbackStore[key] || createEmptyState();
+        }
+        try {
+          const raw = window.localStorage.getItem(key);
+          if (!raw) return createEmptyState();
+          const parsed = JSON.parse(raw);
+          return {
+            completedChapters: Array.isArray(parsed.completedChapters) ? parsed.completedChapters : [],
+            bestQuiz: parsed.bestQuiz && typeof parsed.bestQuiz === "object" ? parsed.bestQuiz : null,
+            drafts: parsed.drafts && typeof parsed.drafts === "object" ? parsed.drafts : {},
+            rubricChecks: parsed.rubricChecks && typeof parsed.rubricChecks === "object" ? parsed.rubricChecks : {},
+            tfAnswers: parsed.tfAnswers && typeof parsed.tfAnswers === "object" ? parsed.tfAnswers : {},
+            aiConfig: parsed.aiConfig && typeof parsed.aiConfig === "object"
+              ? { useApi: !!parsed.aiConfig.useApi, apiKey: String(parsed.aiConfig.apiKey || "") }
+              : { useApi: false, apiKey: "" }
+          };
+        } catch (e) {
+          return createEmptyState();
+        }
+      }
+
+      let appState = createEmptyState();
+
+      function saveState() {
+        const mssv = currentUser ? currentUser.mssv : "guest";
+        const key = getUserStorageKey(mssv);
+        memoryFallbackStore[key] = appState;
+        if (!isStorageAvailable) return;
+        try {
+          window.localStorage.setItem(key, JSON.stringify(appState));
+        } catch (e) {}
+      }
+
+      function updateUserChipUI() {
+        const label = document.getElementById("userChipLabel");
+        const logoutBtn = document.getElementById("btnLogout");
+        const geminiBtn = document.getElementById("btnOpenGeminiModal");
+        if (!label) return;
+        const useApi = !!(appState.aiConfig && appState.aiConfig.useApi);
+        const modeTxt = useApi ? "API cá nhân" : "Không API";
+        if (currentUser) {
+          label.textContent = `${currentUser.name} (${currentUser.mssv}) • ${modeTxt}`;
+          if (logoutBtn) logoutBtn.style.display = "inline-block";
+          if (geminiBtn) geminiBtn.textContent = useApi ? "✨ Gemini (API cá nhân)" : "✨ Gemini (Không API)";
+        } else {
+          label.textContent = "Chưa đăng nhập";
+          if (logoutBtn) logoutBtn.style.display = "none";
+          if (geminiBtn) geminiBtn.textContent = "✨ Trợ lý Gemini cá nhân";
+        }
+      }
+
+      function setLoginAiModeUI(useApi) {
+        const cardFree = document.getElementById("aiModeCardFree");
+        const cardApi = document.getElementById("aiModeCardApi");
+        const apiBox = document.getElementById("loginApiBox");
+        const radios = document.querySelectorAll('input[name="loginAiMode"]');
+        radios.forEach((r) => {
+          r.checked = (useApi && r.value === "api") || (!useApi && r.value === "free");
+        });
+        if (cardFree) cardFree.classList.toggle("selected", !useApi);
+        if (cardApi) cardApi.classList.toggle("selected", !!useApi);
+        if (apiBox) apiBox.classList.toggle("open", !!useApi);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toastNotice");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function initAuthAndStorage() {
+        detectStorage();
+        const statusEl = document.getElementById("storageStatus");
+        if (!isStorageAvailable) {
+          if (statusEl) statusEl.textContent = "Chế độ bộ nhớ tạm (Trình duyệt chặn lưu trữ)";
+        } else {
+          if (statusEl) statusEl.textContent = "Lưu cục bộ riêng theo MSSV";
+          try {
+            const lastMssv = window.localStorage.getItem(CURRENT_USER_KEY);
+            const profiles = getSavedProfiles();
+            if (lastMssv && profiles[lastMssv]) {
+              currentUser = profiles[lastMssv];
+              appState = loadUserState(currentUser.mssv);
+            }
+          } catch (e) {}
+        }
+        updateUserChipUI();
+        if (!currentUser) {
+          openLoginModal(false);
+        }
+      }
+
+      function openLoginModal(canCancel) {
+        const modal = document.getElementById("loginModal");
+        const btnCancel = document.getElementById("btnCancelLogin");
+        const err = document.getElementById("loginError");
+        if (err) err.style.display = "none";
+        if (btnCancel) btnCancel.style.display = canCancel ? "inline-flex" : "none";
+
+        if (currentUser) {
+          document.getElementById("loginName").value = currentUser.name || "";
+          document.getElementById("loginMssv").value = currentUser.mssv || "";
+          document.getElementById("loginClass").value = currentUser.className || "";
+          const useApi = !!(appState.aiConfig && appState.aiConfig.useApi);
+          setLoginAiModeUI(useApi);
+          document.getElementById("loginApiKey").value = (appState.aiConfig && appState.aiConfig.apiKey) ? appState.aiConfig.apiKey : "";
+        } else {
+          setLoginAiModeUI(false);
+          document.getElementById("loginApiKey").value = "";
+        }
+        document.getElementById("loginApiKey").type = "password";
+        document.getElementById("btnToggleLoginKey").textContent = "Hiện";
+
+        const profiles = getSavedProfiles();
+        const keys = Object.keys(profiles);
+        const wrap = document.getElementById("savedProfilesWrap");
+        const list = document.getElementById("savedProfilesList");
+        if (keys.length > 0 && wrap && list) {
+          wrap.style.display = "block";
+          list.innerHTML = keys.map((k) => {
+            const p = profiles[k];
+            const isApi = !!p.useApi;
+            const pill = isApi
+              ? '<span class="mode-pill mode-pill-api">API cá nhân</span>'
+              : '<span class="mode-pill mode-pill-free">Không API</span>';
+            return `<button type="button" class="btn btn-outline btn-sm profile-quick-btn" data-quick-mssv="${k}">${p.name} (${p.mssv}) ${pill}</button>`;
+          }).join("");
+          list.querySelectorAll("[data-quick-mssv]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const p = profiles[btn.dataset.quickMssv];
+              if (!p) return;
+              const existingState = loadUserState(p.mssv);
+              const existingUseApi = !!(existingState.aiConfig && existingState.aiConfig.useApi);
+              const existingKey = (existingState.aiConfig && existingState.aiConfig.apiKey) || "";
+              loginAsStudent(p.name, p.mssv, p.className || "", existingUseApi, existingKey);
+            });
+          });
+        } else if (wrap) {
+          wrap.style.display = "none";
+        }
+        modal.classList.add("open");
+      }
+
+      function loginAsStudent(name, mssv, className, useApi, apiKey) {
+        const cleanMssv = String(mssv || "").trim();
+        const cleanName = String(name || "").trim() || "Sinh viên";
+        const cleanClass = String(className || "").trim();
+        const cleanUseApi = !!useApi;
+        const cleanApiKey = cleanUseApi ? String(apiKey || "").trim() : "";
+        const err = document.getElementById("loginError");
+        if (!cleanMssv) {
+          err.textContent = "Vui lòng nhập Mã sinh viên (MSSV) để lưu tiến độ riêng.";
+          err.style.display = "block";
+          return;
+        }
+        const profiles = getSavedProfiles();
+        profiles[cleanMssv] = {
+          name: cleanName,
+          mssv: cleanMssv,
+          className: cleanClass,
+          useApi: cleanUseApi
+        };
+        saveProfilesMap(profiles);
+        currentUser = profiles[cleanMssv];
+        if (isStorageAvailable) {
+          try { window.localStorage.setItem(CURRENT_USER_KEY, cleanMssv); } catch (e) {}
+        }
+        appState = loadUserState(cleanMssv);
+        appState.aiConfig = {
+          useApi: cleanUseApi,
+          apiKey: cleanUseApi ? (cleanApiKey || (appState.aiConfig && appState.aiConfig.apiKey) || "") : ""
+        };
+        saveState();
+        updateUserChipUI();
+        document.getElementById("loginModal").classList.remove("open");
+        switchView(currentView);
+        showToast(`Đã đăng nhập: ${currentUser.name} (${cleanUseApi ? "API cá nhân" : "Không API"})`);
+      }
+
+      function logoutCurrentStudent() {
+        currentUser = null;
+        appState = createEmptyState();
+        if (isStorageAvailable) {
+          try { window.localStorage.removeItem(CURRENT_USER_KEY); } catch (e) {}
+        }
+        document.getElementById("loginApiKey").value = "";
+        document.getElementById("personalGeminiKey").value = "";
+        document.getElementById("loginName").value = "";
+        document.getElementById("loginMssv").value = "";
+        document.getElementById("loginClass").value = "";
+        setLoginAiModeUI(false);
+        updateUserChipUI();
+        openLoginModal(false);
+        showToast("Đã đăng xuất và xóa sạch ô API Key trên màn hình.");
+      }
+
+      initAuthAndStorage();
+
+      /* =====================================================================
+         6. ĐIỀU HƯỚNG MÀN HÌNH
+         ===================================================================== */
+      let currentView = "overview";
+      let activeLessonChapter = 1;
+      let activeEssayChapter = 1;
+
+      function switchView(viewName) {
+        currentView = viewName;
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          const isMatch = btn.dataset.view === viewName;
+          btn.classList.toggle("active", isMatch);
+          btn.setAttribute("aria-current", isMatch ? "page" : "false");
+        });
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("active", sec.id === "view-" + viewName);
+        });
+
+        if (viewName === "overview") renderOverview();
+        if (viewName === "lessons") renderLessonView(activeLessonChapter);
+        if (viewName === "flashcards") renderFlashcard();
+        if (viewName === "truefalse") renderTrueFalseView();
+        if (viewName === "essay") renderEssayView(activeEssayChapter);
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      /* =====================================================================
+         7. MÀN HÌNH 1: TỔNG QUAN
+         ===================================================================== */
+      function renderOverview() {
+        const completedCount = appState.completedChapters.length;
+        const pct = Math.round((completedCount / CHAPTERS.length) * 100);
+
+        document.getElementById("statCompleted").textContent = `${completedCount} / ${CHAPTERS.length}`;
+        document.getElementById("progressFill").style.width = `${pct}%`;
+
+        if (appState.bestQuiz) {
+          document.getElementById("statBestQuiz").textContent = `${appState.bestQuiz.score}/${appState.bestQuiz.total} (${appState.bestQuiz.percent}%)`;
+          document.getElementById("statBestQuizScope").textContent = `Phạm vi: ${appState.bestQuiz.scopeLabel}`;
+        } else {
+          document.getElementById("statBestQuiz").textContent = "Chưa có điểm";
+          document.getElementById("statBestQuizScope").textContent = "Hãy thử sức với trắc nghiệm giữa kỳ hoặc từng chương";
+        }
+
+        const draftCount = Object.keys(appState.drafts).filter((k) => (appState.drafts[k] || "").trim().length > 0).length;
+        document.getElementById("statDrafts").textContent = `${draftCount} / ${CHAPTERS.length} bài`;
+
+        const tfAnsweredCount = Object.keys(appState.tfAnswers || {}).filter((id) => appState.tfAnswers[id] && appState.tfAnswers[id].checked).length;
+        const tfCorrectCount = TRUE_FALSE_BANK.filter((q) => {
+          const st = (appState.tfAnswers || {})[q.id];
+          return st && st.checked && st.choice === q.answer;
+        }).length;
+        const tfStatEl = document.getElementById("statTrueFalse");
+        const tfSubEl = document.getElementById("statTrueFalseSub");
+        if (tfStatEl) tfStatEl.textContent = `${tfAnsweredCount} / ${TRUE_FALSE_BANK.length}`;
+        if (tfSubEl) tfSubEl.textContent = `Đã làm đúng: ${tfCorrectCount} câu (mỗi chương 4 nhận định)`;
+
+        // Nút học tiếp
+        const nextChap = CHAPTERS.find((c) => !appState.completedChapters.includes(c.id)) || CHAPTERS[0];
+        const btnContinue = document.getElementById("btnContinueStudy");
+        btnContinue.textContent = completedCount === CHAPTERS.length
+          ? "Ôn lại từ Chương 1 →"
+          : `Học tiếp ${nextChap.shortTitle} →`;
+        btnContinue.onclick = () => {
+          activeLessonChapter = nextChap.id;
+          switchView("lessons");
+        };
+
+        // Danh sách lộ trình 5 chương
+        const roadmapEl = document.getElementById("overviewRoadmap");
+        roadmapEl.innerHTML = CHAPTERS.map((chap) => {
+          const isDone = appState.completedChapters.includes(chap.id);
+          return `
+            <div class="chapter-item ${isDone ? "completed" : ""}">
+              <div class="chapter-meta">
+                <div>
+                  <span class="badge badge-week">${chap.weeks}</span>
+                  <span class="badge badge-clo">CĐR: ${chap.clos.join(", ")}</span>
+                  ${isDone ? '<span class="badge badge-done">Đã hoàn thành</span>' : ""}
+                </div>
+                <h3>${chap.title}</h3>
+                <p class="muted" style="margin-bottom: 0;">${chap.summary}</p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary btn-sm" data-open-lesson="${chap.id}">Vào bài học</button>
+                <button type="button" class="btn btn-outline btn-sm" data-open-essay="${chap.id}">Làm bài tự luận</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        roadmapEl.querySelectorAll("[data-open-lesson]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeLessonChapter = Number(btn.dataset.openLesson);
+            switchView("lessons");
+          });
+        });
+
+        roadmapEl.querySelectorAll("[data-open-essay]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeEssayChapter = Number(btn.dataset.openEssay);
+            switchView("essay");
+          });
+        });
+      }
+
+      /* =====================================================================
+         8. MÀN HÌNH 2: BÀI HỌC
+         ===================================================================== */
+      function renderLessonView(chapterId) {
+        activeLessonChapter = chapterId;
+        const chap = CHAPTERS.find((c) => c.id === chapterId) || CHAPTERS[0];
+        const isDone = appState.completedChapters.includes(chap.id);
+
+        // Render tabs
+        const tabsEl = document.getElementById("lessonChapterTabs");
+        tabsEl.innerHTML = CHAPTERS.map((c) => {
+          const doneCls = appState.completedChapters.includes(c.id) ? "is-done" : "";
+          const activeCls = c.id === chap.id ? "active" : "";
+          return `<button type="button" role="tab" aria-selected="${c.id === chap.id}" class="chap-tab ${activeCls} ${doneCls}" data-chap="${c.id}">${c.shortTitle}</button>`;
+        }).join("");
+
+        tabsEl.querySelectorAll(".chap-tab").forEach((tab) => {
+          tab.addEventListener("click", () => renderLessonView(Number(tab.dataset.chap)));
+        });
+
+        // Render nội dung bài học
+        const container = document.getElementById("lessonContentContainer");
+        const sectionsHtml = chap.sections.map((sec) => `
+          <div class="lesson-block">
+            <h4>${sec.title}</h4>
+            <p>${sec.content}</p>
+            <ul>
+              ${sec.bullets.map((b) => `<li>${b}</li>`).join("")}
+            </ul>
+            <div class="example-box">
+              <strong>Ví dụ thực tế:</strong> ${sec.example}
+            </div>
+          </div>
+        `).join("");
+
+        let tableHtml = "";
+        if (chap.comparisonTable) {
+          tableHtml = `
+            <h3>${chap.comparisonTable.caption}</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>${chap.comparisonTable.headers.map((h) => `<th>${h}</th>`).join("")}</tr>
+                </thead>
+                <tbody>
+                  ${chap.comparisonTable.rows.map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        const chain = chap.reasoningChain;
+        const chainHtml = `
+          <div class="chain-box">
+            <strong>Chuỗi tư duy làm bài kiểm toán (Từ dữ kiện đến kết luận):</strong>
+            <div class="chain-steps">
+              <div class="chain-step"><strong>1. Rủi ro</strong>${chain.risk}</div>
+              <div class="chain-step"><strong>2. Cơ sở dẫn liệu</strong>${chain.assertion}</div>
+              <div class="chain-step"><strong>3. Kiểm soát nội bộ</strong>${chain.control}</div>
+              <div class="chain-step"><strong>4. Thủ tục kiểm toán</strong>${chain.procedure}</div>
+              <div class="chain-step"><strong>5. Bằng chứng</strong>${chain.evidence}</div>
+              <div class="chain-step"><strong>6. Kết luận / Điều chỉnh</strong>${chain.conclusion}</div>
+            </div>
+          </div>
+        `;
+
+        const testCompareHtml = `
+          <div class="lesson-block">
+            <h4>Phân biệt Thử nghiệm kiểm soát và Thủ tục kiểm toán cơ bản (G2.2)</h4>
+            <div class="compare-grid">
+              <div class="compare-col">
+                <strong style="color: var(--primary);">Thử nghiệm kiểm soát (Tests of Controls)</strong>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">${chap.testComparison.toc}</p>
+              </div>
+              <div class="compare-col">
+                <strong style="color: var(--accent);">Thủ tục kiểm toán cơ bản (Substantive Procedures)</strong>
+                <p style="margin-top: 0.4rem; margin-bottom: 0;">${chap.testComparison.substantive}</p>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.innerHTML = `
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);">
+            <div>
+              <span class="badge badge-week">${chap.weeks}</span>
+              <span class="badge badge-clo">Chuẩn đầu ra: ${chap.clos.join(", ")}</span>
+              <h3 style="margin-top: 0.35rem; font-size: 1.2rem;">${chap.title}</h3>
+            </div>
+            <button type="button" id="btnToggleComplete" class="btn ${isDone ? "btn-success" : "btn-secondary"}">
+              ${isDone ? "✓ Đã hoàn thành chương (Nhấn để bỏ đánh dấu)" : "Đánh dấu hoàn thành chương"}
+            </button>
+          </div>
+          ${sectionsHtml}
+          ${tableHtml}
+          ${chainHtml}
+          ${testCompareHtml}
+          <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+            <button type="button" id="btnPrevLesson" class="btn btn-outline" ${chap.id === 1 ? "disabled" : ""}>← Chương trước</button>
+            <button type="button" id="btnPracticeChapterEssay" class="btn btn-secondary">Luyện tình huống tự luận ${chap.shortTitle} →</button>
+            <button type="button" id="btnNextLesson" class="btn btn-outline" ${chap.id === CHAPTERS.length ? "disabled" : ""}>Chương sau →</button>
+          </div>
+        `;
+
+        document.getElementById("btnToggleComplete").addEventListener("click", () => {
+          const idx = appState.completedChapters.indexOf(chap.id);
+          if (idx >= 0) {
+            appState.completedChapters.splice(idx, 1);
+          } else {
+            appState.completedChapters.push(chap.id);
+          }
+          saveState();
+          renderLessonView(chap.id);
+        });
+
+        document.getElementById("btnPrevLesson").addEventListener("click", () => {
+          if (chap.id > 1) renderLessonView(chap.id - 1);
+        });
+        document.getElementById("btnNextLesson").addEventListener("click", () => {
+          if (chap.id < CHAPTERS.length) renderLessonView(chap.id + 1);
+        });
+        document.getElementById("btnPracticeChapterEssay").addEventListener("click", () => {
+          activeEssayChapter = chap.id;
+          switchView("essay");
+        });
+      }
+
+      /* =====================================================================
+         9. MÀN HÌNH 3: THẺ NHỚ
+         ===================================================================== */
+      let fcFilter = "all";
+      let fcIndex = 0;
+      let fcFlipped = false;
+      let fcDeck = FLASHCARDS.slice();
+
+      function rebuildFlashcardDeck(shouldShuffle) {
+        const filtered = fcFilter === "all"
+          ? FLASHCARDS.slice()
+          : FLASHCARDS.filter((item) => item.chapter === Number(fcFilter));
+        fcDeck = shouldShuffle ? shuffleArray(filtered) : filtered;
+        fcIndex = 0;
+        fcFlipped = false;
+      }
+
+      function renderFlashcard() {
+        const list = fcDeck;
+        if (!list.length) return;
+        if (fcIndex >= list.length) fcIndex = 0;
+        if (fcIndex < 0) fcIndex = list.length - 1;
+        const card = list[fcIndex];
+
+        const box = document.getElementById("flashcardBox");
+        box.classList.toggle("flipped", fcFlipped);
+        box.setAttribute("aria-pressed", fcFlipped ? "true" : "false");
+
+        document.getElementById("fcCounter").textContent = `Thẻ ${fcIndex + 1} / ${list.length}`;
+        document.getElementById("fcMeta").textContent = `Chương ${card.chapter} • ${fcFlipped ? "Giải thích & Nguyên tắc" : "Thuật ngữ / Câu hỏi trọng tâm"}`;
+        const sideBadge = document.getElementById("fcSideBadge");
+        sideBadge.textContent = fcFlipped ? "Mặt sau (Đáp án)" : "Mặt trước";
+        sideBadge.style.background = fcFlipped ? "var(--success-soft)" : "var(--accent-soft)";
+        sideBadge.style.color = fcFlipped ? "var(--success)" : "#0f766e";
+
+        document.getElementById("fcText").textContent = fcFlipped ? card.back : card.front;
+        document.getElementById("fcHintText").textContent = fcFlipped
+          ? "Nhấp chuột hoặc nhấn Enter/Space để quay lại mặt trước"
+          : "Nhấp chuột hoặc nhấn Enter/Space để lật xem giải thích →";
+      }
+
+      function flipFlashcard() {
+        fcFlipped = !fcFlipped;
+        renderFlashcard();
+      }
+
+      document.getElementById("fcChapterFilter").addEventListener("change", (e) => {
+        fcFilter = e.target.value;
+        rebuildFlashcardDeck(false);
+        renderFlashcard();
+      });
+
+      document.getElementById("flashcardBox").addEventListener("click", flipFlashcard);
+      document.getElementById("flashcardBox").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipFlashcard();
+        }
+      });
+
+      document.getElementById("btnFcFlip").addEventListener("click", flipFlashcard);
+      document.getElementById("btnFcShuffle").addEventListener("click", () => {
+        rebuildFlashcardDeck(true);
+        renderFlashcard();
+      });
+      document.getElementById("btnFcPrev").addEventListener("click", () => {
+        fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("btnFcNext").addEventListener("click", () => {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.getElementById("flashcardBox").addEventListener("click", flipFlashcard);
+      document.getElementById("flashcardBox").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          flipFlashcard();
+        }
+      });
+
+      document.getElementById("btnFcFlip").addEventListener("click", flipFlashcard);
+      document.getElementById("btnFcPrev").addEventListener("click", () => {
+        const list = getFilteredFlashcards();
+        fcIndex = (fcIndex - 1 + list.length) % list.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+      document.getElementById("btnFcNext").addEventListener("click", () => {
+        const list = getFilteredFlashcards();
+        fcIndex = (fcIndex + 1) % list.length;
+        fcFlipped = false;
+        renderFlashcard();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (currentView !== "flashcards") return;
+        if (document.activeElement && ["SELECT", "TEXTAREA", "INPUT"].includes(document.activeElement.tagName)) return;
+        if (e.key === "ArrowLeft") {
+          document.getElementById("btnFcPrev").click();
+        } else if (e.key === "ArrowRight") {
+          document.getElementById("btnFcNext").click();
+        }
+      });
+
+      /* =====================================================================
+         10. MÀN HÌNH 4: TRẮC NGHIỆM (XÁO CÂU & ĐÁP ÁN, XEM LẠI CÂU SAI)
+         ===================================================================== */
+      let activeQuiz = null;
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function buildQuizSession(scope) {
+        let pool = [];
+        let scopeLabel = "";
+        if (scope === "midterm") {
+          pool = QUIZ_BANK.filter((q) => q.chapter === 1 || q.chapter === 2);
+          scopeLabel = "Luyện giữa kỳ (Chương 1 – 2)";
+        } else if (scope === "all") {
+          pool = QUIZ_BANK.slice();
+          scopeLabel = "Tổng hợp 5 chương";
+        } else {
+          const ch = Number(scope);
+          pool = QUIZ_BANK.filter((q) => q.chapter === ch);
+          scopeLabel = `Chương ${ch}`;
+        }
+
+        const shuffledQuestions = shuffleArray(pool).map((q) => {
+          const indexedOptions = q.options.map((optText, idx) => ({
+            text: optText,
+            isCorrect: idx === q.correctIndex
+          }));
+          const shuffledOpts = shuffleArray(indexedOptions);
+          return {
+            id: q.id,
+            chapter: q.chapter,
+            question: q.question,
+            explanation: q.explanation,
+            options: shuffledOpts,
+            userChoice: null
+          };
+        });
+
+        activeQuiz = {
+          scope,
+          scopeLabel,
+          questions: shuffledQuestions,
+          currentIndex: 0,
+          finished: false
+        };
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const ws = document.getElementById("quizWorkspace");
+        if (!activeQuiz) {
+          ws.innerHTML = `<div class="lesson-block"><p style="margin:0;">Chọn phạm vi phía trên và nhấn <strong>"Bắt đầu / Làm lại đề mới"</strong> để luyện tập. Thứ tự câu hỏi và các lựa chọn A, B, C, D sẽ được xáo ngẫu nhiên mỗi lần làm bài.</p></div>`;
+          return;
+        }
+
+        if (activeQuiz.finished) {
+          const total = activeQuiz.questions.length;
+          const correctCount = activeQuiz.questions.filter(
+            (q) => q.userChoice !== null && q.options[q.userChoice].isCorrect
+          ).length;
+          const percent = Math.round((correctCount / total) * 100);
+          const wrongList = activeQuiz.questions.filter(
+            (q) => q.userChoice === null || !q.options[q.userChoice].isCorrect
+          );
+
+          // Lưu điểm tốt nhất
+          if (!appState.bestQuiz || percent >= appState.bestQuiz.percent) {
+            appState.bestQuiz = {
+              score: correctCount,
+              total,
+              percent,
+              scopeLabel: activeQuiz.scopeLabel
+            };
+            saveState();
+          }
+
+          const wrongHtml = wrongList.length === 0
+            ? `<div class="quiz-feedback ok"><strong>Xuất sắc!</strong> Bạn đã trả lời đúng tất cả ${total}/${total} câu hỏi trong phạm vi ${activeQuiz.scopeLabel}.</div>`
+            : `
+              <h3 style="margin-top: 1.1rem; color: var(--danger);">Danh sách câu trả lời chưa đúng (${wrongList.length} câu) — Cần ôn lại:</h3>
+              ${wrongList.map((wq, i) => {
+                const chosenText = wq.userChoice !== null ? wq.options[wq.userChoice].text : "Chưa chọn";
+                const rightText = wq.options.find((o) => o.isCorrect).text;
+                return `
+                  <div class="lesson-block" style="border-left: 4px solid var(--danger);">
+                    <div class="badge badge-week">Chương ${wq.chapter}</div>
+                    <p style="font-weight: 700; margin-top: 0.35rem;">Câu ${i + 1}: ${wq.question}</p>
+                    <p style="color: var(--danger); margin-bottom: 0.3rem;">• Bạn đã chọn: ${chosenText}</p>
+                    <p style="color: var(--success); font-weight: 600; margin-bottom: 0.4rem;">• Đáp án đúng: ${rightText}</p>
+                    <p class="muted" style="margin-bottom: 0;"><strong>Giải thích:</strong> ${wq.explanation}</p>
+                  </div>
+                `;
+              }).join("")}
+            `;
+
+          ws.innerHTML = `
+            <div class="chain-box">
+              <h3 style="margin-bottom: 0.3rem;">Kết quả luyện tập: ${activeQuiz.scopeLabel}</h3>
+              <p style="font-size: 1.25rem; font-weight: 800; color: var(--primary); margin-bottom: 0.3rem;">
+                Điểm số: ${correctCount} / ${total} câu đúng (${percent}%)
+              </p>
+              <p class="muted" style="margin-bottom: 0.75rem;">Kết quả tốt nhất đã được cập nhật vào bảng Tổng quan.</p>
+              <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+                <button type="button" id="btnRetryQuiz" class="btn btn-primary">Làm lại phạm vi này (Xáo đề mới)</button>
+                <button type="button" id="btnFocusScope" class="btn btn-outline">Đổi phạm vi khác</button>
+              </div>
+            </div>
+            ${wrongHtml}
+          `;
+
+          document.getElementById("btnRetryQuiz").addEventListener("click", () => buildQuizSession(activeQuiz.scope));
+          document.getElementById("btnFocusScope").addEventListener("click", () => {
+            document.getElementById("quizScopeSelect").focus();
+          });
+          return;
+        }
+
+        const idx = activeQuiz.currentIndex;
+        const q = activeQuiz.questions[idx];
+        const answered = q.userChoice !== null;
+        const letters = ["A", "B", "C", "D"];
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = "quiz-option";
+          if (answered) {
+            if (optIdx === q.userChoice && opt.isCorrect) cls += " selected-correct";
+            else if (optIdx === q.userChoice && !opt.isCorrect) cls += " selected-wrong";
+            else if (opt.isCorrect) cls += " reveal-correct";
+          }
+          return `
+            <button type="button" class="${cls}" data-opt-idx="${optIdx}" ${answered ? "disabled" : ""}>
+              <strong>${letters[optIdx]}.</strong> ${opt.text}
+            </button>
+          `;
+        }).join("");
+
+        let feedbackHtml = "";
+        if (answered) {
+          const isRight = q.options[q.userChoice].isCorrect;
+          const rightLetter = letters[q.options.findIndex((o) => o.isCorrect)];
+          feedbackHtml = `
+            <div class="quiz-feedback ${isRight ? "ok" : "err"}" role="status">
+              <strong>${isRight ? "Chính xác!" : `Chưa chính xác (Đáp án đúng là ${rightLetter}).`}</strong>
+              <p style="margin: 0.35rem 0 0;">${q.explanation}</p>
+            </div>
+          `;
+        }
+
+        ws.innerHTML = `
+          <div class="lesson-block">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+              <span class="badge badge-week">${activeQuiz.scopeLabel} • Chương ${q.chapter}</span>
+              <span style="font-weight: 700; color: var(--primary);">Câu ${idx + 1} / ${activeQuiz.questions.length}</span>
+            </div>
+            <p style="font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem;">${q.question}</p>
+            <div>${optionsHtml}</div>
+            ${feedbackHtml}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; flex-wrap: wrap; gap: 0.5rem;">
+              <button type="button" id="btnQuizPrev" class="btn btn-outline" ${idx === 0 ? "disabled" : ""}>← Câu trước</button>
+              <button type="button" id="btnQuizNext" class="btn btn-primary" ${!answered ? "disabled" : ""}>
+                ${idx === activeQuiz.questions.length - 1 ? "Xem tổng điểm & Kết quả →" : "Câu tiếp theo →"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        ws.querySelectorAll("[data-opt-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (q.userChoice !== null) return;
+            q.userChoice = Number(btn.dataset.optIdx);
+            renderQuiz();
+          });
+        });
+
+        document.getElementById("btnQuizPrev").addEventListener("click", () => {
+          if (idx > 0) {
+            activeQuiz.currentIndex -= 1;
+            renderQuiz();
+          }
+        });
+
+        document.getElementById("btnQuizNext").addEventListener("click", () => {
+          if (idx < activeQuiz.questions.length - 1) {
+            activeQuiz.currentIndex += 1;
+            renderQuiz();
+          } else {
+            activeQuiz.finished = true;
+            renderQuiz();
+          }
+        });
+      }
+
+      document.getElementById("btnStartQuiz").addEventListener("click", () => {
+        const scope = document.getElementById("quizScopeSelect").value;
+        buildQuizSession(scope);
+      });
+
+      /* =====================================================================
+         10B. MÀN HÌNH 4B: ĐÚNG / SAI (CÓ GIẢI THÍCH)
+         ===================================================================== */
+      let tfFilter = "all";
+
+      function getFilteredTrueFalse() {
+        return tfFilter === "all"
+          ? TRUE_FALSE_BANK
+          : TRUE_FALSE_BANK.filter((q) => q.chapter === Number(tfFilter));
+      }
+
+      function renderTrueFalseView() {
+        const list = getFilteredTrueFalse();
+        if (!appState.tfAnswers || typeof appState.tfAnswers !== "object") {
+          appState.tfAnswers = {};
+        }
+
+        const checkedCount = list.filter((q) => appState.tfAnswers[q.id] && appState.tfAnswers[q.id].checked).length;
+        const correctCount = list.filter((q) => {
+          const st = appState.tfAnswers[q.id];
+          return st && st.checked && st.choice === q.answer;
+        }).length;
+        document.getElementById("tfStatsBadge").textContent = `Đã kiểm tra: ${checkedCount}/${list.length} • Đúng: ${correctCount}`;
+
+        const container = document.getElementById("tfListContainer");
+        container.innerHTML = list.map((q, idx) => {
+          const st = appState.tfAnswers[q.id] || { choice: null, reason: "", checked: false };
+          const isChecked = !!st.checked;
+          const isCorrect = isChecked && st.choice === q.answer;
+          const cardCls = isChecked ? (isCorrect ? "is-correct" : "is-wrong") : "";
+
+          return `
+            <div class="tf-card ${cardCls}" data-tf-id="${q.id}">
+              <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem;">
+                <div>
+                  <span class="badge badge-week">Chương ${q.chapter}</span>
+                  <span class="badge badge-clo">${q.clo}</span>
+                </div>
+                <span class="muted" style="font-size:0.84rem; font-weight:700;">Nhận định ${idx + 1}</span>
+              </div>
+              <p style="font-weight:700; margin-bottom:0.45rem;">${q.statement}</p>
+
+              <div class="tf-choice-row" role="group" aria-label="Chọn Đúng hoặc Sai">
+                <button type="button" class="tf-choice-btn ${st.choice === true ? "active-true" : ""}" data-tf-pick="${q.id}" data-val="true">✓ Đúng</button>
+                <button type="button" class="tf-choice-btn ${st.choice === false ? "active-false" : ""}" data-tf-pick="${q.id}" data-val="false">✕ Sai</button>
+                <button type="button" class="btn btn-primary btn-sm" data-tf-check="${q.id}">Kiểm tra &amp; Xem giải thích</button>
+                <button type="button" class="btn btn-outline btn-sm" data-tf-gemini="${q.id}">✨ Hỏi Gemini cá nhân</button>
+              </div>
+
+              <label class="muted" style="font-size:0.84rem; font-weight:600;" for="tf-reason-${q.id}">Lý do giải thích ngắn của bạn (tự lưu nháp):</label>
+              <textarea id="tf-reason-${q.id}" class="tf-reason-input" data-tf-reason="${q.id}" placeholder="Ghi ngắn gọn cơ sở dẫn liệu hoặc nguyên tắc kế toán - kiểm toán...">${st.reason || ""}</textarea>
+
+              ${isChecked ? `
+                <div class="quiz-feedback ${isCorrect ? "ok" : "err"}" style="margin-top:0.6rem;">
+                  <strong>${isCorrect ? "Chính xác!" : "Chưa chính xác."} Đáp án đúng là: ${q.answer ? "ĐÚNG" : "SAI"}.</strong>
+                  <p style="margin:0.3rem 0 0;">${q.explanation}</p>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-tf-pick]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.tfPick;
+            const val = btn.dataset.val === "true";
+            const cur = appState.tfAnswers[id] || { choice: null, reason: "", checked: false };
+            cur.choice = val;
+            appState.tfAnswers[id] = cur;
+            saveState();
+            renderTrueFalseView();
+          });
+        });
+
+        container.querySelectorAll("[data-tf-reason]").forEach((ta) => {
+          ta.addEventListener("input", () => {
+            const id = ta.dataset.tfReason;
+            const cur = appState.tfAnswers[id] || { choice: null, reason: "", checked: false };
+            cur.reason = ta.value;
+            appState.tfAnswers[id] = cur;
+            saveState();
+          });
+        });
+
+        container.querySelectorAll("[data-tf-check]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.tfCheck;
+            const cur = appState.tfAnswers[id] || { choice: null, reason: "", checked: false };
+            if (cur.choice === null) {
+              showToast("Hãy chọn Đúng hoặc Sai trước khi kiểm tra.");
+              return;
+            }
+            cur.checked = true;
+            appState.tfAnswers[id] = cur;
+            saveState();
+            renderTrueFalseView();
+          });
+        });
+
+        container.querySelectorAll("[data-tf-gemini]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.tfGemini;
+            const q = TRUE_FALSE_BANK.find((item) => item.id === id);
+            if (!q) return;
+            const st = appState.tfAnswers[id] || {};
+            const choiceTxt = st.choice === true ? "Đúng" : (st.choice === false ? "Sai" : "Chưa chọn");
+            const prompt = `Tôi đang học học phần Kiểm toán tài chính (ACC 30013 - Trường ĐH Vinh). Hãy đóng vai giảng viên hướng dẫn gợi ý từng bước (không giải hộ ngay lập tức) cho nhận định Đúng/Sai sau:\n- Chương ${q.chapter} (${q.clo}): "${q.statement}"\n- Lựa chọn của tôi: ${choiceTxt}\n- Giải thích nháp của tôi: ${st.reason || "(chưa nhập)"}\nHãy nhận xét ngắn gọn lập luận của tôi và gợi ý cơ sở dẫn liệu / nguyên tắc liên quan.`;
+            openGeminiModal(prompt);
+          });
+        });
+      }
+
+      document.getElementById("tfChapterFilter").addEventListener("change", (e) => {
+        tfFilter = e.target.value;
+        renderTrueFalseView();
+      });
+
+      document.getElementById("btnTfResetScope").addEventListener("click", () => {
+        getFilteredTrueFalse().forEach((q) => {
+          delete appState.tfAnswers[q.id];
+        });
+        saveState();
+        renderTrueFalseView();
+        showToast("Đã làm lại các câu Đúng/Sai trong phạm vi đang chọn.");
+      });
+
+      document.getElementById("btnTfGeminiQuick").addEventListener("click", () => {
+        const prompt = `Tôi đang ôn tập phần câu hỏi Đúng/Sai môn Kiểm toán tài chính (ACC 30013 - Trường Đại học Vinh) cho phạm vi: ${tfFilter === "all" ? "Tất cả 5 chương" : "Chương " + tfFilter}. Hãy ra cho tôi 2 nhận định Đúng/Sai thực tế kèm gợi ý để tôi tự trả lời trước khi bạn chấm.`;
+        openGeminiModal(prompt);
+      });
+
+      /* =====================================================================
+         11. MÀN HÌNH 5: TỰ LUẬN (NHÁP RIÊNG TỪNG CHƯƠNG, GỢI Ý, GIẢI & THANG 10Đ)
+         ===================================================================== */
+      function renderEssayView(chapterId) {
+        activeEssayChapter = chapterId;
+        const caseItem = ESSAY_CASES.find((c) => c.chapter === chapterId) || ESSAY_CASES[0];
+        const draftKey = "chapter_" + caseItem.chapter;
+        const savedDraft = appState.drafts[draftKey] || "";
+        const checkedIndexes = Array.isArray(appState.rubricChecks[draftKey]) ? appState.rubricChecks[draftKey] : [];
+
+        const tabsEl = document.getElementById("essayChapterTabs");
+        tabsEl.innerHTML = ESSAY_CASES.map((c) => {
+          const activeCls = c.chapter === caseItem.chapter ? "active" : "";
+          return `<button type="button" role="tab" aria-selected="${c.chapter === caseItem.chapter}" class="chap-tab ${activeCls}" data-essay-chap="${c.chapter}">Bài Chương ${c.chapter}</button>`;
+        }).join("");
+
+        tabsEl.querySelectorAll("[data-essay-chap]").forEach((tab) => {
+          tab.addEventListener("click", () => renderEssayView(Number(tab.dataset.essayChap)));
+        });
+
+        const totalScore = caseItem.rubric.reduce(
+          (sum, item, idx) => sum + (checkedIndexes.includes(idx) ? item.points : 0),
+          0
+        );
+
+        const container = document.getElementById("essayContentContainer");
+        container.innerHTML = `
+          <div class="lesson-block">
+            <span class="badge badge-clo">${caseItem.cloTag}</span>
+            <h3 style="margin-top: 0.35rem;">${caseItem.title}</h3>
+            ${caseItem.prompt}
+          </div>
+
+          <div class="lesson-block" style="background: #ffffff;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+              <label for="essayDraftBox" style="font-weight: 700; color: var(--primary);">Phần nháp &amp; bài làm của bạn (Tự động lưu riêng cho Chương ${caseItem.chapter}):</label>
+              <span id="draftSavedNotice" class="muted" style="font-size: 0.84rem;">${savedDraft ? "Đã khôi phục bản nháp của chương này" : "Sẵn sàng nhập bài làm"}</span>
+            </div>
+            <textarea id="essayDraftBox" class="draft-area" placeholder="Trình bày phân tích của bạn theo trình tự: (1) Sai sót & cơ sở dẫn liệu -> (2) Bút toán điều chỉnh Nợ/Có -> (3) Ảnh hưởng tăng/giảm lên BCTC...">${savedDraft}</textarea>
+            <div style="display: flex; justify-content: flex-end; margin-top: 0.45rem;">
+              <button type="button" id="btnClearDraft" class="btn btn-outline btn-sm">Xóa nháp chương này</button>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem;">
+            <button type="button" id="btnToggleHint" class="btn btn-secondary" aria-expanded="false" aria-controls="panelHint">Mở gợi ý hướng làm bài</button>
+            <button type="button" id="btnToggleSolution" class="btn btn-primary" aria-expanded="false" aria-controls="panelSolution">Mở bài giải chi tiết &amp; Thang chấm 10 điểm</button>
+            <button type="button" id="btnEssayGemini" class="btn btn-outline">✨ Nhờ Gemini cá nhân gợi ý / chấm nháp</button>
+          </div>
+
+          <div id="panelHint" class="toggle-panel" role="region" aria-label="Gợi ý làm bài">
+            <h4 style="margin-top: 0; color: var(--primary);">Gợi ý phân tích dữ kiện:</h4>
+            ${caseItem.hint}
+          </div>
+
+          <div id="panelSolution" class="toggle-panel" role="region" aria-label="Bài giải và thang tự chấm">
+            <h4 style="margin-top: 0; color: var(--success);">Bài giải từng bước:</h4>
+            ${caseItem.solution}
+            <hr style="border: none; border-top: 1px solid var(--border); margin: 1rem 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem;">
+              <h4 style="margin: 0; color: var(--primary);">Thang tự chấm điểm (Tổng 10 điểm):</h4>
+              <span class="badge badge-done" id="rubricScoreBadge" style="font-size: 0.92rem;">Điểm tự chấm: ${totalScore} / 10 điểm</span>
+            </div>
+            <div>
+              ${caseItem.rubric.map((r, idx) => `
+                <label class="rubric-item">
+                  <input type="checkbox" data-rubric-idx="${idx}" ${checkedIndexes.includes(idx) ? "checked" : ""}>
+                  <span>${r.text}</span>
+                </label>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        const draftBox = document.getElementById("essayDraftBox");
+        const noticeEl = document.getElementById("draftSavedNotice");
+
+        draftBox.addEventListener("input", () => {
+          appState.drafts[draftKey] = draftBox.value;
+          saveState();
+          noticeEl.textContent = "Đã lưu nháp Chương " + caseItem.chapter;
+        });
+
+        document.getElementById("btnClearDraft").addEventListener("click", () => {
+          draftBox.value = "";
+          appState.drafts[draftKey] = "";
+          saveState();
+          noticeEl.textContent = "Đã xóa nháp Chương " + caseItem.chapter;
+        });
+
+        const btnHint = document.getElementById("btnToggleHint");
+        const panelHint = document.getElementById("panelHint");
+        btnHint.addEventListener("click", () => {
+          const isOpen = panelHint.classList.toggle("open");
+          btnHint.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          btnHint.textContent = isOpen ? "Ẩn gợi ý" : "Mở gợi ý hướng làm bài";
+        });
+
+        const btnSol = document.getElementById("btnToggleSolution");
+        const panelSol = document.getElementById("panelSolution");
+        btnSol.addEventListener("click", () => {
+          const isOpen = panelSol.classList.toggle("open");
+          btnSol.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          btnSol.textContent = isOpen ? "Ẩn bài giải & thang chấm" : "Mở bài giải chi tiết & Thang chấm 10 điểm";
+        });
+
+        document.getElementById("btnEssayGemini").addEventListener("click", () => {
+          const plainPrompt = caseItem.prompt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          const prompt = `Tôi đang luyện bài tập tự luận cuối kỳ học phần Kiểm toán tài chính (ACC 30013 - Trường Đại học Vinh).\nTình huống: ${plainPrompt}\n\nBài nháp của tôi:\n${draftBox.value || "(chưa nhập nháp)"}\n\nHãy đóng vai giảng viên hướng dẫn: KHÔNG giải hộ ngay đáp án hoàn chỉnh nếu tôi chưa làm đủ; hãy nhận xét phần nháp của tôi và gợi ý từng bước về (1) sai sót & cơ sở dẫn liệu, (2) bút toán điều chỉnh Nợ/Có, (3) ảnh hưởng tăng/giảm lên BCTC.`;
+          openGeminiModal(prompt);
+        });
+
+        panelSol.querySelectorAll("[data-rubric-idx]").forEach((chk) => {
+          chk.addEventListener("change", () => {
+            const idx = Number(chk.dataset.rubricIdx);
+            const currentChecks = Array.isArray(appState.rubricChecks[draftKey]) ? appState.rubricChecks[draftKey].slice() : [];
+            const pos = currentChecks.indexOf(idx);
+            if (chk.checked && pos === -1) currentChecks.push(idx);
+            if (!chk.checked && pos !== -1) currentChecks.splice(pos, 1);
+            appState.rubricChecks[draftKey] = currentChecks;
+            saveState();
+
+            const updatedScore = caseItem.rubric.reduce(
+              (sum, item, i) => sum + (currentChecks.includes(i) ? item.points : 0),
+              0
+            );
+            document.getElementById("rubricScoreBadge").textContent = `Điểm tự chấm: ${updatedScore} / 10 điểm`;
+          });
+        });
+      }
+
+      /* =====================================================================
+         12. TRỢ LÝ GEMINI CÁ NHÂN, ĐĂNG NHẬP, XUẤT TỆP HTML & KHỞI TẠO
+         ===================================================================== */
+      function openGeminiModal(prefillPrompt) {
+        const modal = document.getElementById("geminiModal");
+        const promptBox = document.getElementById("geminiPromptPreview");
+        if (prefillPrompt) {
+          promptBox.value = prefillPrompt;
+        } else if (!promptBox.value.trim()) {
+          promptBox.value = `Tôi là sinh viên học phần Kiểm toán tài chính (ACC 30013 - Trường ĐH Vinh). Hãy đóng vai giảng viên hướng dẫn tôi hiểu cách làm bài từ dữ kiện đến kết luận (không giải hộ ngay).`;
+        }
+        const savedKey = (appState.aiConfig && appState.aiConfig.apiKey) ? appState.aiConfig.apiKey : "";
+        const useApi = !!(appState.aiConfig && appState.aiConfig.useApi);
+        document.getElementById("personalGeminiKey").value = savedKey;
+        document.getElementById("geminiKeyStatus").textContent = useApi
+          ? (savedKey ? "Đang bật: API cá nhân (đã lưu theo MSSV)" : "Đang bật API cá nhân (chưa nhập khóa)")
+          : "Đang ở chế độ: Không dùng API (mở Gemini miễn phí)";
+        document.getElementById("geminiDirectOutput").style.display = "none";
+        modal.classList.add("open");
+      }
+
+      document.querySelectorAll('input[name="loginAiMode"]').forEach((r) => {
+        r.addEventListener("change", () => setLoginAiModeUI(r.value === "api"));
+      });
+      document.getElementById("btnToggleLoginKey").addEventListener("click", () => {
+        const inp = document.getElementById("loginApiKey");
+        const isPwd = inp.type === "password";
+        inp.type = isPwd ? "text" : "password";
+        document.getElementById("btnToggleLoginKey").textContent = isPwd ? "Ẩn" : "Hiện";
+      });
+      document.getElementById("btnClearLoginKey").addEventListener("click", () => {
+        document.getElementById("loginApiKey").value = "";
+      });
+
+      document.getElementById("btnSwitchUser").addEventListener("click", () => openLoginModal(!!currentUser));
+      document.getElementById("btnLogout").addEventListener("click", logoutCurrentStudent);
+      document.getElementById("btnCancelLogin").addEventListener("click", () => document.getElementById("loginModal").classList.remove("open"));
+      document.getElementById("btnSubmitLogin").addEventListener("click", () => {
+        const selectedMode = document.querySelector('input[name="loginAiMode"]:checked');
+        const useApi = selectedMode ? selectedMode.value === "api" : false;
+        loginAsStudent(
+          document.getElementById("loginName").value,
+          document.getElementById("loginMssv").value,
+          document.getElementById("loginClass").value,
+          useApi,
+          document.getElementById("loginApiKey").value
+        );
+      });
+
+      document.getElementById("btnOpenGeminiModal").addEventListener("click", () => openGeminiModal(""));
+      document.getElementById("btnCloseGeminiModal").addEventListener("click", () => document.getElementById("geminiModal").classList.remove("open"));
+
+      function copyPromptText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const tmp = document.createElement("textarea");
+        tmp.value = text;
+        document.body.appendChild(tmp);
+        tmp.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(tmp);
+        return Promise.resolve();
+      }
+
+      document.getElementById("btnCopyPromptOnly").addEventListener("click", () => {
+        const text = document.getElementById("geminiPromptPreview").value;
+        copyPromptText(text).then(() => showToast("Đã sao chép prompt vào clipboard!"));
+      });
+
+      document.getElementById("btnCopyAndOpenGemini").addEventListener("click", () => {
+        const text = document.getElementById("geminiPromptPreview").value;
+        copyPromptText(text).then(() => {
+          showToast("Đã sao chép prompt! Hãy dán (Ctrl+V) vào Gemini cá nhân của bạn.");
+          window.open("https://gemini.google.com/", "_blank", "noopener,noreferrer");
+        });
+      });
+
+      document.getElementById("btnSaveGeminiKey").addEventListener("click", () => {
+        const k = document.getElementById("personalGeminiKey").value.trim();
+        if (!k) {
+          showToast("Vui lòng nhập API Key cá nhân trước khi lưu.");
+          return;
+        }
+        appState.aiConfig = { useApi: true, apiKey: k };
+        if (currentUser) {
+          const profiles = getSavedProfiles();
+          if (profiles[currentUser.mssv]) {
+            profiles[currentUser.mssv].useApi = true;
+            saveProfilesMap(profiles);
+            currentUser = profiles[currentUser.mssv];
+          }
+        }
+        saveState();
+        updateUserChipUI();
+        document.getElementById("geminiKeyStatus").textContent = "Đang bật: API cá nhân (đã lưu theo MSSV)";
+        showToast("Đã lưu Gemini API Key cá nhân theo MSSV.");
+      });
+
+      document.getElementById("btnClearGeminiKey").addEventListener("click", () => {
+        document.getElementById("personalGeminiKey").value = "";
+        appState.aiConfig = { useApi: false, apiKey: "" };
+        if (currentUser) {
+          const profiles = getSavedProfiles();
+          if (profiles[currentUser.mssv]) {
+            profiles[currentUser.mssv].useApi = false;
+            saveProfilesMap(profiles);
+            currentUser = profiles[currentUser.mssv];
+          }
+        }
+        saveState();
+        updateUserChipUI();
+        document.getElementById("geminiKeyStatus").textContent = "Đang ở chế độ: Không dùng API (mở Gemini miễn phí)";
+        showToast("Đã xóa API Key và chuyển về chế độ Không dùng API.");
+      });
+
+      document.getElementById("btnClearGeminiKey").addEventListener("click", () => {
+        document.getElementById("personalGeminiKey").value = "";
+        if (isStorageAvailable) {
+          try { window.localStorage.removeItem(PERSONAL_GEMINI_KEY_STORAGE); } catch (e) {}
+        }
+        document.getElementById("geminiKeyStatus").textContent = "Đã xóa API Key cá nhân";
+        showToast("Đã xóa Gemini API Key cá nhân khỏi trình duyệt.");
+      });
+
+      document.getElementById("btnAskGeminiDirect").addEventListener("click", async () => {
+        const key = document.getElementById("personalGeminiKey").value.trim();
+        const prompt = document.getElementById("geminiPromptPreview").value.trim();
+        const out = document.getElementById("geminiDirectOutput");
+        if (!key) {
+          showToast("Bạn chưa nhập API Key cá nhân. Hãy dùng Cách 1 để mở gemini.google.com miễn phí.");
+          return;
+        }
+        out.style.display = "block";
+        out.textContent = "Đang gửi yêu cầu tới Gemini cá nhân của bạn...";
+        try {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+          });
+          if (!res.ok) {
+            out.textContent = `Không thể kết nối (mã lỗi ${res.status}). Hãy kiểm tra lại API Key cá nhân hoặc dùng Cách 1.`;
+            return;
+          }
+          const data = await res.json();
+          const reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]
+            ? data.candidates[0].content.parts[0].text
+            : "Không nhận được nội dung phản hồi.";
+          out.textContent = reply;
+        } catch (err) {
+          out.textContent = "Không thể kết nối mạng hoặc trình duyệt chặn yêu cầu. Bạn có thể dùng Cách 1 (Sao chép & Mở gemini.google.com).";
+        }
+      });
+
+      document.getElementById("btnExportHtml").addEventListener("click", () => {
+        try {
+          const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+          const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "So_tay_Kiem_toan_tai_chinh.html";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          const statusEl = document.getElementById("storageStatus");
+          if (statusEl) statusEl.textContent = "Đã tải tệp So_tay_Kiem_toan_tai_chinh.html";
+        } catch (err) {
+          const statusEl = document.getElementById("storageStatus");
+          if (statusEl) statusEl.textContent = "Trình duyệt hạn chế tải trực tiếp — hãy dùng nút Tải xuống trên thanh công cụ Canvas";
+        }
+      });
+
+      renderOverview();
+      renderFlashcard();
+      renderQuiz();
+      renderTrueFalseView();
+    })();
+  </script>
+</body>
+</html>
